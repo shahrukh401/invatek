@@ -170,7 +170,7 @@
 
   function init() {
     guard();
-    try { var vs = D.createElement("p"); vs.style.cssText = "text-align:center;font-size:11px;color:var(--muted);margin:8px 0 70px"; vs.textContent = "Site version 11"; (D.querySelector(".wrap") || D.body).appendChild(vs); } catch (e) {}
+    try { var vs = D.createElement("p"); vs.style.cssText = "text-align:center;font-size:11px;color:var(--muted);margin:8px 0 70px"; vs.textContent = "Site version 12"; (D.querySelector(".wrap") || D.body).appendChild(vs); } catch (e) {}
     var main = [D.querySelector(".modetabs"), D.getElementById("tabbar2")].filter(Boolean);
     var cfgs = main.map(function (c) { return { cont: c, sel: "a", key: "inv-order-main", id: pathId }; });
     cfgs.forEach(function (cfg) {
@@ -182,11 +182,14 @@
     if (cats) {
       var cc = { cont: cats, sel: ".chip", fixed: '[data-cat="all"]', key: "inv-order-cats", id: function (n) { return n.getAttribute("data-cat"); } };
       sortable(cc);
+      var tg = D.querySelector(".tgrid");
+      var tc = tg ? { cont: tg, sel: ".tcard", key: "inv-order-tools", id: pathId } : null;
+      if (tc) sortable(tc);
       var tip = D.createElement("p"); tip.className = "dragtip";
-      tip.innerHTML = 'Tip: press and hold a category (or the PDF tools / Invoice tab), then drag it where you like. <button type="button">Reset order</button>';
+      tip.innerHTML = 'Tip: press and hold a category, a tool card or the PDF tools / Invoice tab, then drag it where you like. <button type="button">Reset order</button>';
       cats.parentNode.insertBefore(tip, cats.nextSibling);
       tip.querySelector("button").addEventListener("click", function () {
-        lsDel("inv-order-cats"); lsDel("inv-order-main");
+        lsDel("inv-order-cats"); lsDel("inv-order-main"); lsDel("inv-order-tools"); if (tc) applyOrder(tc, tc.original);
         applyOrder(cc, cc.original);
         cfgs.forEach(function (c) { applyOrder(c, c.original); });
       });
