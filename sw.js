@@ -1,6 +1,6 @@
 /* Invatek service worker: keeps the app working offline after the first visit. */
-var VERSION = "invatek-v12";
-var SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "calculator", "age-calculator", "gst-calculator", "emi-calculator", "stock-average-calculator", "love-calculator", "sip-calculator", "invoice-generator", "scan-to-pdf"];
+var VERSION = "invatek-v13";
+var SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "calculator", "age-calculator", "gst-calculator", "emi-calculator", "stock-average-calculator", "love-calculator", "sip-calculator", "resume-maker", "resignation-letter-generator", "joining-letter-generator", "offer-letter-generator", "experience-letter-generator", "invoice-generator", "scan-to-pdf"];
 var CDN = ["cdnjs.cloudflare.com", "cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com", "tessdata.projectnaptha.com"];
 
 self.addEventListener("install", function (e) {
@@ -16,13 +16,21 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.origin === location.origin) {
-    /* our own files: try the network first so updates arrive, fall back to the saved copy */
+    /* pages: show the saved copy at once and refresh it in the background; other files: network first */
+    if (req.mode === "navigate") {
+      e.respondWith(caches.open(VERSION).then(function (c) {
+        return c.match(req).then(function (hit) {
+          var net = fetch(req).then(function (res) { if (res && res.ok) c.put(req, res.clone()); return res; });
+          if (hit) { net.catch(function () {}); return hit; }
+          return net.catch(function () { return c.match("index.html"); });
+        });
+      }));
+      return;
+    }
     e.respondWith(fetch(req).then(function (res) {
       if (res && res.ok) { var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put(req, copy); }); }
       return res;
-    }).catch(function () {
-      return caches.match(req).then(function (hit) { return hit || (req.mode === "navigate" ? caches.match("index.html") : undefined); });
-    }));
+    }).catch(function () { return caches.match(req); }));
     return;
   }
   if (CDN.indexOf(url.hostname) > -1) {

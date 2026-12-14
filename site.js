@@ -77,6 +77,34 @@
     W.addEventListener("load", function () { try { navigator.serviceWorker.register("/sw.js"); } catch (e) {} });
   }
 
+  /* ---------- fast page opening ---------- */
+  var warmed = {};
+  function warm(a) {
+    var h = a && a.getAttribute && a.getAttribute("href");
+    if (!h || h.charAt(0) !== "/" || h.indexOf("//") === 0 || a.target === "_blank" || a.hasAttribute("download")) return;
+    var u = h.split("#")[0].split("?")[0] || "/";
+    if (u === location.pathname || warmed[u]) return;
+    warmed[u] = 1;
+    try { fetch(u, { credentials: "same-origin" }).catch(function () {}); } catch (e) {}
+  }
+  function linkOf(t) { return t && t.closest ? t.closest("a[href]") : null; }
+  D.addEventListener("touchstart", function (e) { warm(linkOf(e.target)); }, { passive: true });
+  D.addEventListener("mouseover", function (e) { warm(linkOf(e.target)); }, { passive: true });
+  D.addEventListener("focusin", function (e) { warm(linkOf(e.target)); });
+  D.addEventListener("click", function (e) {
+    var a = linkOf(e.target);
+    if (!a || e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var h = a.getAttribute("href") || "";
+    if (h.charAt(0) === "#" || a.target === "_blank" || a.hasAttribute("download") || /^(mailto|tel|javascript):/.test(h)) return;
+    if (h.charAt(0) !== "/" || h.indexOf("//") === 0) return;
+    if ((h.split("#")[0] || "/") === location.pathname) return;
+    D.documentElement.classList.add("nav-go");
+  }, true);
+  W.addEventListener("pageshow", function () { D.documentElement.classList.remove("nav-go"); });
+  (W.requestIdleCallback || function (f) { setTimeout(f, 1500); })(function () {
+    [].forEach.call(D.querySelectorAll("#tabbar2 a, .brand"), warm);
+  });
+
   /* ---------- drag to reorder ---------- */
   var state = null, suppress = false, guardOn = false;
   function nodes(cont, sel) { return [].slice.call(cont.children).filter(function (n) { return n.matches(sel); }); }
@@ -125,10 +153,20 @@
     g.style.left = r.left + "px"; g.style.top = r.top + "px"; g.setAttribute("aria-hidden", "true"); g.removeAttribute("href");
     D.body.appendChild(g); s.ghost = g; s.it.classList.add("ph");
     if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
+    s.lx = s.x; s.ly = s.y; s.raf = W.requestAnimationFrame(edge);
+  }
+  function edge() {
+    var s = state; if (!s || !s.on) return;
+    var y = s.ly, h = W.innerHeight, v = 0, top = 130, bot = h - 110;
+    if (y != null) { if (y < top) v = -Math.ceil((top - y) / 5); else if (y > bot) v = Math.ceil((y - bot) / 5); }
+    if (v > 30) v = 30; if (v < -30) v = -30;
+    if (v) { var before = W.pageYOffset; W.scrollBy(0, v); if (W.pageYOffset !== before) move({ clientX: s.lx, clientY: s.ly }); }
+    s.raf = W.requestAnimationFrame(edge);
   }
   function cancelPending() { if (state && state.t) clearTimeout(state.t); if (state && !state.on) state = null; }
   function move(e) {
     var s = state, cfg = s.cfg, cont = cfg.cont;
+    s.lx = e.clientX; s.ly = e.clientY;
     s.ghost.style.left = (e.clientX - s.ox) + "px"; s.ghost.style.top = (e.clientY - s.oy) + "px";
     s.ghost.style.display = "none";
     var el = D.elementFromPoint(e.clientX, e.clientY); s.ghost.style.display = "";
@@ -144,6 +182,7 @@
   function finish(ok) {
     var s = state; if (!s) return; state = null;
     if (s.t) clearTimeout(s.t);
+    if (s.raf) W.cancelAnimationFrame(s.raf);
     if (s.ghost) s.ghost.remove();
     s.it.classList.remove("ph");
     if (s.on) {
@@ -170,7 +209,7 @@
 
   function init() {
     guard();
-    try { var vs = D.createElement("p"); vs.style.cssText = "text-align:center;font-size:11px;color:var(--muted);margin:8px 0 70px"; vs.textContent = "Site version 12"; (D.querySelector(".wrap") || D.body).appendChild(vs); } catch (e) {}
+    try { var vs = D.createElement("p"); vs.style.cssText = "text-align:center;font-size:11px;color:var(--muted);margin:8px 0 70px"; vs.textContent = "Site version 13"; (D.querySelector(".wrap") || D.body).appendChild(vs); } catch (e) {}
     var main = [D.querySelector(".modetabs"), D.getElementById("tabbar2")].filter(Boolean);
     var cfgs = main.map(function (c) { return { cont: c, sel: "a", key: "inv-order-main", id: pathId }; });
     cfgs.forEach(function (cfg) {
