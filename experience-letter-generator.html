@@ -1,0 +1,1441 @@
+<!doctype html><html lang="en"><head><title>Experience Letter Generator: Free Format, PDF Download</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0F6B5C">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="canonical" href="https://invatek.in/experience-letter-generator">
+<meta property="og:title" content="Experience Letter Generator: Free Format, PDF Download">
+<meta property="og:description" content="Prepare an experience letter format online for free. Add designation, service dates and a short note on work, then download a PDF. For genuine employers only.">
+<meta property="og:url" content="https://invatek.in/experience-letter-generator">
+<meta property="og:type" content="website">
+<meta name="description" content="Prepare an experience letter format online for free. Add designation, service dates and a short note on work, then download a PDF. For genuine employers only.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>(function(){try{var m=localStorage.getItem("inv-theme");if(m==="light"||m==="dark")document.documentElement.setAttribute("data-theme",m);}catch(e){}})();</script>
+<meta name="google-adsense-account" content="ca-pub-7642828173825963">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap"></noscript>
+<style>
+/* Layout: sticky slim header, tool picker as a wrapping grid of 5 tiles, then one workspace panel for the chosen tool: drop zone, file list, options, result. */
+:root {
+  --bg: #F1F4F3;
+  --surface: #FFFFFF;
+  --fg: #12201C;
+  --muted: #5A6A65;
+  --line: #D3DCD9;
+  --accent: #0F6B5C;
+  --on-accent: #FFFFFF;
+  --accent-soft: #DCEFEA;
+  --warn: #A63A12;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C1613; --surface: #142420; --fg: #E6F0ED; --muted: #93A8A2; --line: #26403A;
+    --accent: #5FD0B5; --on-accent: #06211B; --accent-soft: #1A3A33; --warn: #FF9A70; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C1613; --surface: #142420; --fg: #E6F0ED; --muted: #93A8A2; --line: #26403A;
+  --accent: #5FD0B5; --on-accent: #06211B; --accent-soft: #1A3A33; --warn: #FF9A70; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.5; margin: 0; padding: 0 0 56px;
+  -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; padding: 22px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
+.wrap > .doc, .wrap > .fnav, .wrap > .foot { max-width: 880px; width: 100%; margin-inline: auto; }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(34px, 8vw, 52px); letter-spacing: -0.035em; line-height: 1.02; margin: 0; text-wrap: balance; }
+h1 span { color: var(--accent); }
+.lead { margin: 10px 0 0; color: var(--muted); max-width: 52ch; }
+.privacy { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 600; background: var(--accent-soft); color: var(--accent); padding: 5px 12px; border-radius: 99px; }
+
+.tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.tool { text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.tool b { font-family: var(--font-display); font-size: 18px; letter-spacing: -0.01em; }
+.tool small { color: var(--muted); font-size: 13px; line-height: 1.35; }
+.tool[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.tool svg { width: 26px; height: 26px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 4px; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.panel h2 { margin: 0; font-family: var(--font-display); font-size: 24px; letter-spacing: -0.02em; }
+.panel p.sub { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.drop { border: 2px dashed var(--line); border-radius: 14px; padding: 26px 16px; text-align: center; background: var(--bg); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.drop.over { border-color: var(--accent); background: var(--accent-soft); }
+.drop p { margin: 0; color: var(--muted); font-size: 14px; }
+.btn { background: var(--accent); color: var(--on-accent); border: none; border-radius: 12px; padding: 12px 20px; font-weight: 600; }
+.btn.ghost { background: var(--surface); color: var(--fg); border: 1px solid var(--line); }
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+.files { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.file { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--bg); }
+.file .ext { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; background: var(--accent); color: var(--on-accent); border-radius: 6px; padding: 4px 6px; }
+.file .nm { min-width: 0; overflow-wrap: anywhere; font-weight: 500; }
+.file .meta { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.file .acts { display: flex; gap: 4px; }
+.icon { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); font-size: 16px; line-height: 1; }
+.opts { display: flex; flex-wrap: wrap; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 5px; flex: 1 1 220px; min-width: 0; }
+.field label, .field .lab { font-size: 13px; font-weight: 600; color: var(--muted); }
+.field input[type="text"], .field input[type="url"], .field input[type="password"], .field select { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%; min-width: 0; }
+.field .hint { font-size: 12px; color: var(--muted); }
+.err { color: var(--warn); font-weight: 600; font-size: 14px; margin: 0; }
+.result { border: 1px solid var(--accent); background: var(--accent-soft); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.result b { font-family: var(--font-display); font-size: 18px; }
+.result .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+html { scroll-behavior: smooth; }
+.panel[id], #tools-top { scroll-margin-top: 16px; }
+.doc p, .doc ul, .doc ol { margin: 0; }
+.doc ul, .doc ol { padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.doc h3 { font-family: var(--font-display); font-size: 18px; margin: 10px 0 0; letter-spacing: -0.01em; }
+.doc a { color: var(--accent); }
+.doc .updated { color: var(--muted); font-size: 14px; }
+.doc details { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.doc summary { cursor: pointer; padding: 12px 14px; font-weight: 600; }
+.doc .gbody { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+.doc .gbody h3:first-child { margin-top: 0; }
+.topnav { margin-top: -8px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.tgroup { grid-column: 1 / -1; margin: 6px 0 0; font-family: var(--font-body); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+[hidden] { display: none !important; }
+
+.hint { margin: 0; color: var(--muted); font-size: 13px; }
+.btn.sm { padding: 7px 12px; font-size: 14px; border-radius: 10px; }
+.rotwrap, .editor { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.rotbar, .etools, .eopts, .enav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.thumb { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
+.timg { width: 100%; height: 150px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--surface); border-radius: 8px; }
+.timg img { max-width: 140px; max-height: 140px; width: auto; height: auto; box-shadow: 0 1px 4px rgba(0,0,0,0.25); background: #fff; transition: transform 0.2s; }
+.tlab { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; text-align: center; }
+.trow { display: flex; gap: 8px; }
+.trow .icon { width: 44px; height: 38px; font-size: 20px; }
+.etool { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--surface); font-weight: 600; font-size: 14px; }
+.etool[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.swatches { display: flex; gap: 6px; }
+.swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--line); padding: 0; }
+.swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); }
+.eopts select { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; }
+.sigpad { display: flex; flex-direction: column; gap: 8px; }
+.sigcanvas { width: 100%; max-width: 420px; aspect-ratio: 3 / 1; background: #fff; border: 1px dashed var(--line); border-radius: 10px; touch-action: none; }
+.stagewrap { overflow-x: auto; max-width: 100%; }
+.stage { position: relative; margin: 0 auto; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,0.3); max-width: 100%; }
+.stage .bg { display: block; }
+.stage .ov { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+.stage .ov[data-tool="move"] { cursor: default; }
+.stage .ov g.ann { pointer-events: none; }
+.stage .ov[data-tool="move"] g.ann { pointer-events: all; cursor: move; touch-action: none; }
+.stage .tin { position: absolute; z-index: 2; font-family: Helvetica, Arial, sans-serif; line-height: 1.2; background: rgba(255,255,255,0.85); border: 1px dashed #1A73E8; outline: none; padding: 0; margin: 0; resize: none; min-width: 120px; overflow: hidden; field-sizing: content; }
+.fnav { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
+.fnav a { color: var(--accent); font-weight: 600; }
+.foot { color: var(--muted); font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---- app bar, theme button, bottom tabs, tablet and desktop layout ---- */
+.appbar { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--surface) 90%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--line); padding: calc(8px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px));
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); font-family: var(--font-display); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+.brand img { width: 30px; height: 30px; border-radius: 8px; display: block; }
+.barbtns { display: flex; align-items: center; gap: 8px; }
+.themebtn { display: inline-flex; align-items: center; gap: 6px; height: 38px; min-width: 38px; padding: 0 10px; justify-content: center; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-weight: 600; font-size: 14px; }
+.themebtn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.themebtn .tl { display: none; }
+.tool, .btn, .etool, .icon, .themebtn { transition: transform .12s ease, background-color .15s ease, border-color .15s ease; }
+.tool:active, .btn:active, .etool:active, .icon:active, .themebtn:active { transform: scale(.97); }
+.tool { border-radius: 18px; }
+.tabbar { display: none; }
+.wrap > .fnav.topnav { max-width: none; margin-inline: 0; }
+@media (max-width: 899px) {
+  body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+  .topnav { display: none; }
+  .tabbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: color-mix(in srgb, var(--surface) 94%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line); padding: 6px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); }
+  .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; border-radius: 14px; text-decoration: none; color: var(--muted); font-size: 12px; font-weight: 600; }
+  .tabbar a svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tabbar a.on { color: var(--accent); background: var(--accent-soft); }
+  .panel .btn, .drop .btn { min-height: 46px; }
+}
+@media (min-width: 600px) {
+  .themebtn .tl { display: inline; }
+  .tools { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .tool { padding: 18px; }
+  .tool svg { width: 30px; height: 30px; }
+  .panel { padding: 26px; border-radius: 22px; }
+}
+@media (min-width: 900px) {
+  .appgrid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 22px; align-items: start; }
+  .appgrid .tools { grid-template-columns: 1fr; gap: 8px; position: sticky; top: 76px; max-height: calc(100vh - 92px); overflow-y: auto; padding-right: 2px; }
+  .appgrid .tool { display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; }
+  .appgrid .tool svg { grid-row: 1 / span 2; margin: 0; width: 28px; height: 28px; }
+  .appgrid .tool small { display: none; }
+  .appgrid .tool b { font-size: 16px; }
+  .appgrid .tool:hover { border-color: var(--accent); }
+  .appgrid .panel { min-height: 420px; }
+}
+
+.file.scanrow { grid-template-columns: auto 1fr; align-items: start; }
+.file.scanrow .sbox { grid-row: 1 / span 2; }
+.file.scanrow .acts { grid-column: 2; flex-wrap: wrap; margin-top: 4px; }
+.sbox { width: 56px; height: 72px; border-radius: 8px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; }
+.sbox img { max-width: 100%; max-height: 100%; display: block; transition: transform .2s; }
+.field textarea { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%; min-width: 0; resize: vertical; line-height: 1.5; }
+.modal { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; padding: 12px; overflow-y: auto; }
+.modal .box { background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 20px; padding: 18px; max-width: 600px; width: 100%; display: flex; flex-direction: column; gap: 12px; max-height: 100%; }
+.modal h2 { margin: 0; font-family: var(--font-display); font-size: 20px; letter-spacing: -0.02em; }
+.cstage { position: relative; margin: 0 auto; overflow: hidden; touch-action: none; background: #222; user-select: none; -webkit-user-select: none; max-width: 100%; }
+.cstage canvas { display: block; }
+.csel { position: absolute; border: 2px solid #fff; box-shadow: 0 0 0 9999px rgba(0,0,0,0.55); touch-action: none; cursor: move; }
+.ch { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; background: var(--accent); border: 3px solid #fff; border-radius: 50%; touch-action: none; }
+.crow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.totop { position: fixed; right: 16px; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); z-index: 35; width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--accent); color: var(--on-accent); box-shadow: 0 2px 10px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; padding: 0; }
+.totop svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(96px + env(safe-area-inset-bottom, 0px)); z-index: 120; background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; max-width: calc(100vw - 32px); box-shadow: 0 2px 12px rgba(0,0,0,0.35); }
+@media (min-width: 900px) { .totop { bottom: 24px; right: 24px; } .toast { bottom: 28px; } }
+.modal.full { padding: 0; align-items: stretch; }
+.vbox { background: var(--bg); width: 100%; height: 100%; display: flex; flex-direction: column; min-height: 0; }
+.vtop { display: flex; align-items: center; gap: 8px; padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.vtop b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-display); }
+.vpages2 { flex: 1; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; -webkit-overflow-scrolling: touch; }
+.vpage2 { margin: 0 auto; flex: none; background: #fff; color: #667; box-shadow: 0 1px 6px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; font-size: 13px; }
+@media (display-mode: standalone) {
+  body { -webkit-user-select: none; user-select: none; }
+  input, textarea, .doc, .doc * { -webkit-user-select: text; user-select: text; }
+  .privacy { display: none; }
+}
+
+.pg h1 { font-size: clamp(26px, 6vw, 38px); letter-spacing: -0.03em; }
+.pg .lead { max-width: 60ch; }
+.seo h2 { font-size: 22px; }
+.seo .faq p { margin-top: 2px; }
+.toolslist { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; padding: 0 !important; list-style: none; }
+.toolslist a { display: block; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-weight: 600; text-decoration: none; }
+.artlist { list-style: none; padding: 0 !important; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+.artlist a { display: block; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-weight: 600; text-decoration: none; }
+.cta { display: inline-block; align-self: flex-start; background: var(--accent); color: var(--on-accent) !important; text-decoration: none; font-weight: 700; padding: 12px 18px; border-radius: 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+/* phone and tablet: one row of tool chips so the tool panel is right below */
+@media (max-width: 899px) {
+  .appgrid { display: flex; flex-direction: column; gap: 14px; }
+  .appgrid .tools { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; padding: 2px 2px 8px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .appgrid .tools::-webkit-scrollbar { display: none; }
+  .appgrid .tgroup { display: none; }
+  .appgrid .tool { flex: 0 0 auto; flex-direction: row; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; scroll-snap-align: start; }
+  .appgrid .tool svg { margin: 0; width: 20px; height: 20px; }
+  .appgrid .tool b { font-size: 14px; white-space: nowrap; }
+  .appgrid .tool small { display: none; }
+}
+/* site search */
+.srch { position: fixed; inset: 0; z-index: 90; background: rgba(0, 0, 0, .45); display: flex; align-items: flex-start; justify-content: center; padding: max(16px, env(safe-area-inset-top, 0px)) 12px 12px; }
+.srchbox { width: min(640px, 100%); max-height: calc(100vh - 32px); display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 18px 50px rgba(0, 0, 0, .35); overflow: hidden; }
+.srchrow { display: flex; gap: 8px; align-items: center; padding: 12px; border-bottom: 1px solid var(--line); }
+.srchrow input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+.srchlist { list-style: none; margin: 0; padding: 6px; overflow-y: auto; }
+.srchlist a { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: var(--fg); }
+.srchlist a:hover, .srchlist a:focus { background: var(--accent-soft); outline: none; }
+.srchlist small { color: var(--muted); font-size: 13px; line-height: 1.35; }
+.srchhint { padding: 8px 12px 10px; color: var(--muted); font-size: 13px; }
+.slider { width: 100%; accent-color: var(--accent); margin: 6px 0 0; }
+.sliderlbl { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+/* QR layout, mobile friendly */
+.qrform { flex-direction: column; flex-wrap: nowrap; gap: 14px; }
+.qrform .field { flex: none; width: 100%; }
+.qrform .qrbox { margin: 0 auto; padding: 14px; background: #fff; border: 1px solid var(--line); border-radius: 16px; width: fit-content; max-width: 100%; line-height: 0; }
+.qrform .qrbox[hidden] { display: none; }
+.qrform .qrcanvas { width: 260px; transition: width .08s; max-width: 100%; height: auto; aspect-ratio: 1; display: block; }
+.qrform .qrmsg { text-align: center; margin: -4px 0 0; }
+.qrgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.qrgrid .field { min-width: 0; }
+.qrinfo { font-size: 13px; color: var(--muted); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.qrinfo summary { cursor: pointer; font-weight: 600; color: var(--fg); }
+.qrinfo p { margin: 8px 0 0; line-height: 1.5; }
+.qrbtns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.qrbtns .btn { width: 100%; justify-content: center; padding-left: 8px; padding-right: 8px; }
+.qrform textarea { font-size: 16px; }
+@media (max-width: 380px) { .qrgrid { grid-template-columns: 1fr; } }
+.qrform .slider { touch-action: pan-y; height: 28px; }
+.qrform .qrbox { min-width: 120px; min-height: 120px; }
+.adlbl { display: block; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+/* support + sponsor boxes */
+.support { max-width: 760px; margin: 26px auto 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.scard { border: 1px solid var(--line); border-radius: 16px; padding: 16px; text-align: center; background: var(--surface); display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
+.scard p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.scard .stitle { color: var(--fg); font-weight: 700; font-size: 16px; }
+.scard small { color: var(--muted); font-size: 12px; }
+.upiqr { width: 100%; max-width: 200px; height: auto; aspect-ratio: 1; background: #fff; border-radius: 12px; padding: 6px; object-fit: contain; }
+.sponsor { border: 2px dashed var(--accent); justify-content: center; position: relative; min-height: 200px; }
+.sponsor .adlbl { position: absolute; top: 8px; left: 12px; margin: 0; }
+.sponsorbox { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
+.sponsorbox .btn { max-width: 100%; white-space: normal; word-break: break-all; text-decoration: none; }
+.sponsorimg { max-width: 100%; max-height: 180px; height: auto; border-radius: 10px; display: block; margin: 0 auto; }
+@media (max-width: 640px) { .support { grid-template-columns: 1fr; } .sponsor { min-height: 150px; } }
+p a, .foot a { overflow-wrap: anywhere; }
+/* home: tool cards */
+.toolhome { margin: 6px 0 26px; }
+.ghead { font-family: var(--font-display); font-size: 20px; letter-spacing: -0.01em; margin: 26px 0 12px; }
+.tgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.tcard { --c: #0F9D84; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; text-decoration: none; color: var(--fg); min-width: 0; transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease; }
+.tcard:hover, .tcard:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0, 0, 0, .12); border-color: var(--c); outline: none; }
+.tcard b { font-family: var(--font-display); font-size: 18px; letter-spacing: -0.01em; }
+.tcard small { color: var(--muted); font-size: 13px; line-height: 1.4; }
+.tico { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: rgba(15, 157, 132, .14); background: color-mix(in srgb, var(--c) 16%, transparent); margin-bottom: 6px; }
+.tico svg { width: 28px; height: 28px; stroke: var(--c); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tgrid[data-g="edit"] .tcard { --c: #E8590C; }
+.tgrid[data-g="convert"] .tcard { --c: #3B82F6; }
+.tgrid[data-g="more"] .tcard { --c: #8B5CF6; }
+@media (max-width: 640px) {
+  .tgrid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tcard { padding: 14px; border-radius: 16px; }
+  .tcard b { font-size: 16px; }
+  .tcard small { font-size: 12px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .tico { width: 46px; height: 46px; }
+}
+.tgrid[data-g="image"] .tcard { --c: #D6336C; }
+
+/* two main tabs: PDF tools / Invoice */
+.modetabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; max-width: 460px; width: 100%; margin-inline: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.modetabs a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 10px; border-radius: 12px; font-weight: 700; font-size: 15px; text-decoration: none; color: var(--muted); text-align: center; }
+.modetabs a svg { width: 19px; height: 19px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.modetabs a.on { background: var(--accent); color: var(--on-accent); }
+.modetabs a:not(.on):hover { background: var(--accent-soft); color: var(--accent); }
+.tgrid[data-g="biz"] .tcard { --c: #0E9AA7; }
+
+@media (max-width: 899px) { .modetabs { display: none; } }
+
+/* organize, crop, html to pdf, full screen editor */
+.orggrid .thumb { cursor: grab; }
+.orggrid .thumb.dragging { opacity: 0.4; }
+.orggrid .thumb.dropat { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 12px; }
+.orggrid .trow { flex-wrap: wrap; gap: 4px; justify-content: center; }
+.cropwrap, .htmlwrap { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.cropfields { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+.cropstage { position: relative; width: min(100%, 360px); margin: 0 auto; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,0.3); touch-action: none; cursor: crosshair; --t: 0%; --b: 0%; --l: 0%; --r: 0%; aspect-ratio: 3 / 4; }
+.cropstage canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
+.cropstage .shade { position: absolute; background: rgba(0,0,0,0.5); pointer-events: none; }
+.cropstage .st { left: 0; right: 0; top: 0; height: var(--t); }
+.cropstage .sb { left: 0; right: 0; bottom: 0; height: var(--b); }
+.cropstage .sl { left: 0; top: var(--t); bottom: var(--b); width: var(--l); }
+.cropstage .sr { right: 0; top: var(--t); bottom: var(--b); width: var(--r); }
+.cropstage .cropbox { position: absolute; left: var(--l); right: var(--r); top: var(--t); bottom: var(--b); border: 2px dashed #1A73E8; pointer-events: none; box-shadow: 0 0 0 1px #fff; }
+textarea.codein { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; line-height: 1.45; tab-size: 2; min-height: 180px; white-space: pre; overflow: auto; }
+.htmlprev { background: color-mix(in srgb, var(--line) 55%, var(--bg)); border: 1px solid var(--line); border-radius: 12px; padding: 8px; overflow: hidden; }
+.htmlprevin { margin: 0 auto; overflow: hidden; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,0.25); }
+.htmlprevin iframe { border: 0; background: #fff; display: block; }
+.edfs { position: fixed; inset: 0; z-index: 160; background: var(--bg); display: flex; flex-direction: column; }
+.edfsbar { display: flex; gap: 10px; align-items: center; padding: 10px 14px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.edfsbar b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-display); }
+.edfs .editor { flex: 1; min-height: 0; padding: 12px 14px; }
+.edfull { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px; align-items: stretch; overflow: hidden; }
+.edfull .edside { display: flex; flex-direction: column; gap: 12px; overflow: auto; padding-right: 4px; min-height: 0; }
+.edfull .etools { flex-direction: row; }
+.edfull .etool { flex: 1 1 120px; text-align: left; }
+.edfull .stagewrap { overflow: auto; height: 100%; padding-bottom: 24px; }
+@media (max-width: 899px) { .edfull { display: flex; flex-direction: column; overflow: auto; } .edfull .edside { overflow: visible; } .edfull .stagewrap { height: auto; } }
+
+/* home: compact start, category chips, one grid */
+.homehead { margin: -6px 0 -12px; }
+.homehead h1 { font-size: clamp(26px, 5vw, 34px); letter-spacing: -0.03em; display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; }
+.homehead h1 small { font-family: var(--font-body); font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.homelead { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; }
+.cats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: -10px; }
+.chip { border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 99px; padding: 7px 14px; font-size: 14px; font-weight: 600; min-height: 38px; }
+.chip:hover { border-color: var(--accent); }
+.chip.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.tcard[hidden] { display: none; }
+.tcard[data-cat="organize"] { --c: #E8590C; }
+.tcard[data-cat="optimize"] { --c: #0F9D84; }
+.tcard[data-cat="topdf"] { --c: #3B82F6; }
+.tcard[data-cat="frompdf"] { --c: #D97706; }
+.tcard[data-cat="edit"] { --c: #8B5CF6; }
+.tcard[data-cat="security"] { --c: #0E7490; }
+.tcard[data-cat="image"] { --c: #D6336C; }
+.tcard[data-cat="biz"] { --c: #0E9AA7; }
+.tcard[data-cat="code"] { --c: #475569; }
+/* desktop: PDF tools / Invoice tabs on the left side */
+@media (min-width: 900px) {
+  .modetabs { position: fixed; left: 0; top: 57px; bottom: 0; z-index: 25; width: 88px; max-width: none; margin: 0; display: flex; flex-direction: column; gap: 6px; padding: 12px 8px; border: 0; border-right: 1px solid var(--line); border-radius: 0; background: var(--surface); }
+  .modetabs a { flex-direction: column; gap: 5px; min-height: 68px; padding: 10px 2px; font-size: 12.5px; line-height: 1.2; }
+  .modetabs a svg { width: 26px; height: 26px; }
+  .wrap { --wmax: 1120px; max-width: var(--wmax); width: calc(100% - 88px); margin-left: calc(88px + max(0px, (100% - 88px - var(--wmax)) / 2)); margin-right: auto; }
+  body.bzpage .wrap, body.cvpage .wrap { --wmax: 1280px; }
+  .tabbar { display: none; }
+}
+@media (max-width: 899px) { .modetabs { display: none; } }
+
+/* ---- v4: full screen page tools, page cross marks, add pages ---- */
+.fswrap { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.fsbtn { align-self: flex-end; }
+.edfs.fsgen .fsbody { flex: 1; min-height: 0; overflow: auto; padding: 12px 14px 40px; display: flex; flex-direction: column; gap: 12px; }
+.edfs.fsgen .fsbody > * { width: 100%; max-width: 1200px; margin: 0 auto; }
+.thumbs.big { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+.thumbs.big .timg { height: auto; min-height: 220px; padding: 6px; }
+.thumbs.big .timg img { max-width: 100%; max-height: 560px; width: 100%; height: auto; object-fit: contain; }
+.thumbs.big .thumb { padding: 12px; }
+.pgcell { position: relative; }
+.pgcell .timg { position: relative; }
+.pgx { position: absolute; top: 6px; right: 6px; z-index: 3; width: 38px; height: 38px; border-radius: 50%; border: 2px solid #fff; background: #d93025; color: #fff; font-size: 18px; font-weight: 800; line-height: 1; display: grid; place-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.35); }
+.pgcell.mk-rm .pgx { background: #555; }
+.pgcell.mk-ex .pgx { background: #555; }
+.pgbig { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; font-size: 84px; font-weight: 800; color: #d93025; pointer-events: none; text-shadow: 0 0 6px #fff; }
+.pgcell.mk-rm .pgbig { display: flex; }
+.pgcell.mk-rm .timg img { opacity: 0.3; }
+.pgcell.mk-rm { border-color: #d93025; box-shadow: 0 0 0 2px #d93025; }
+.pgcell.mk-ex { border-color: #1b8a3a; box-shadow: 0 0 0 3px #1b8a3a; background: color-mix(in srgb, #1b8a3a 10%, var(--bg)); }
+.pgcell.mk-ex .tlab { color: #1b8a3a; font-weight: 700; }
+.pgrid .timg img { cursor: pointer; }
+.cropstage.big { width: min(100%, 1000px); }
+.addlab { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+.posin { width: 64px; min-height: 40px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--fg); font: inherit; text-align: center; }
+.blankpg { background: #fff; width: 100px; height: 140px; border: 1px dashed #bbb; }
+.thumbs.big .blankpg { width: 100%; height: 420px; }
+.edfs .enav { flex-wrap: wrap; }
+.thumbs.big .blankpg { height: auto; aspect-ratio: 210 / 297; }
+
+/* ---- v4: scan slider and looks ---- */
+.scanstudio { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ssbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sscount { flex: 1; text-align: center; min-width: 90px; }
+.sstools { display: flex; gap: 6px; margin-left: auto; }
+.slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; gap: 0; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); scrollbar-width: thin; }
+.slide { flex: 0 0 100%; scroll-snap-align: center; display: flex; align-items: center; justify-content: center; padding: 10px; min-height: 260px; position: relative; box-sizing: border-box; }
+.slide img { display: none; max-width: 100%; max-height: 70vh; width: auto; height: auto; box-shadow: 0 1px 8px rgba(0,0,0,0.3); background: #fff; }
+.slide.ready img { display: block; }
+.slide.ready .sswait { display: none; }
+.sswait { color: var(--muted); }
+.scanstudio.full .slide img { max-height: calc(100vh - 340px); }
+.ssdots { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.ssdot { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; background: var(--line); }
+.ssdot.on { background: var(--accent); transform: scale(1.3); }
+.sslab { margin: 4px 0 0; font-weight: 700; }
+.sslooks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.look { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; border: 2px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--fg); min-width: 0; }
+.look img { width: 100%; height: 92px; object-fit: contain; background: #fff; border-radius: 6px; }
+.look .lname { font-weight: 700; font-size: 13px; text-align: center; }
+.look .lsub { font-size: 11px; color: var(--muted); text-align: center; }
+.look.on { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent); }
+.look.on .lname::before { content: "\2713 "; color: var(--accent); }
+@media (max-width: 520px) { .sslooks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .look img { height: 110px; } }
+/* resume + letters */
+.hrpanel{padding:14px}
+.hr-seg{display:flex;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px}
+.hr-seg button{flex:1;min-height:42px;border-radius:10px;border:0;background:transparent;font-weight:700;font-size:15px;color:var(--muted)}
+.hr-seg button.on{background:var(--accent);color:var(--on-accent)}
+.hr-grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.hr-grid[data-v="edit"] .hr-prev{display:none}
+.hr-grid[data-v="prev"] .hr-form{display:none}
+@media(min-width:980px){
+  .hr-seg{display:none}
+  .hr-grid,.hr-grid[data-v]{grid-template-columns:minmax(0,1fr) minmax(0,540px);align-items:start;gap:22px}
+  .hr-grid[data-v] .hr-prev,.hr-grid[data-v] .hr-form{display:block}
+  .hr-sticky{position:sticky;top:74px}
+}
+.hr-form{display:flex;flex-direction:column;gap:10px;min-width:0}
+.hr-s{border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.hr-s>summary{cursor:pointer;padding:13px 14px;font-weight:700;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.hr-s>summary::-webkit-details-marker{display:none}
+.hr-s>summary:after{content:"+";font-size:20px;color:var(--muted);line-height:1}
+.hr-s[open]>summary:after{content:"\2212"}
+.hr-body{padding:2px 14px 14px;display:flex;flex-direction:column;gap:12px}
+.hr-g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.hr-g2.in{grid-template-columns:1fr 1fr}
+.hr-f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.hr-f>span{font-size:13px;font-weight:600;color:var(--muted)}
+.hr-f input,.hr-f textarea,.hr-f select,.hr-addrow input{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-width:0;font-size:16px;color:var(--fg);font-family:inherit}
+.hr-f textarea{resize:vertical;line-height:1.4}
+.hr-hint{margin:0;font-size:13px;color:var(--muted)}
+.hr-card{position:relative;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface);display:flex;flex-direction:column;gap:10px}
+.hr-cc{display:flex;gap:6px;justify-content:flex-end}
+.hr-cc button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--bg);font-size:17px;color:var(--muted);line-height:1}
+.hr-cc button:disabled{opacity:.35}
+.hr-chips{display:flex;flex-wrap:wrap;gap:8px}
+.hr-chips button{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:8px 13px;font-weight:600;font-size:14px;min-height:38px;color:var(--fg)}
+.hr-chips button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.hr-sugs{display:flex;flex-direction:column;gap:8px}
+.hr-sugs button{text-align:left;border:1px dashed var(--accent);background:var(--accent-soft);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;color:var(--fg)}
+.hr-tpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.hr-t{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--fg)}
+.hr-t canvas{width:100%;max-width:84px;height:auto;border:1px solid var(--line);border-radius:4px;background:#fff}
+.hr-t.on{border-color:var(--accent);background:var(--accent-soft)}
+.hr-col{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hr-c{width:34px;height:34px;border-radius:50%;border:3px solid var(--surface);box-shadow:0 0 0 1px var(--line)}
+.hr-c.on{box-shadow:0 0 0 2.5px var(--fg)}
+.hr-cp{width:34px;height:34px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px var(--line);background:conic-gradient(#e11d48,#f59e0b,#16a34a,#0ea5e9,#7c3aed,#e11d48);position:relative}
+.hr-cp input{position:absolute;inset:-8px;width:50px;height:50px;opacity:0;cursor:pointer}
+.hr-skills{display:flex;flex-wrap:wrap;gap:8px}
+.hr-sk{display:inline-flex;align-items:center;gap:4px;background:var(--accent-soft);border-radius:99px;padding:6px 6px 6px 12px;font-size:14px;font-weight:600}
+.hr-sk button{width:24px;height:24px;border-radius:50%;border:0;background:transparent;font-size:17px;color:var(--muted);line-height:1}
+.hr-addrow{display:flex;gap:8px}
+.hr-row{display:flex;gap:8px;flex-wrap:wrap}
+.hr-prev{min-width:0}
+.hr-pages{display:flex;flex-direction:column;gap:12px;align-items:center;background:#e6eae8;border-radius:14px;padding:12px;overflow:hidden}
+.hr-pg,.hr-fpg{background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.18);max-width:100%;display:block}
+.hr-note{margin:8px 2px 0;font-size:13px;color:var(--muted)}
+.hr-note.warn{color:var(--warn);font-weight:600}
+.hr-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.hr-act .btn{flex:1 1 auto;justify-content:center;text-align:center}
+.hr-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#12201C;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:600;z-index:500;max-width:88vw;text-align:center}
+.hr-full{position:fixed;inset:0;z-index:420;background:#cfd6d3;display:flex;flex-direction:column}
+.hr-fbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:var(--surface);border-bottom:1px solid var(--line);color:var(--fg)}
+.hr-fbar span{display:flex;gap:8px}
+.hr-fbody{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.hr-lt{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.hr-notice{margin:0;padding:11px 13px;border-radius:12px;background:var(--accent-soft);font-size:13.5px;line-height:1.45}
+.hr-notice.warn{border:1px solid var(--warn)}
+.hr-bodybox{font-family:inherit;line-height:1.5}
+.hr-chk{display:flex;align-items:center;gap:8px;font-size:14.5px}
+.hr-chk input{width:20px;height:20px}
+
+.modetabs{grid-template-columns:repeat(3,1fr)!important;max-width:620px!important}a.themebtn{text-decoration:none;color:inherit}html.nav-go body{opacity:.6;transition:opacity .12s}@media(max-width:480px){.appbar .brand span{display:none}}
+.adslot{display:flex;flex-direction:column;align-items:center;margin:18px auto;max-width:100%;overflow:hidden}.adslot .adtag{font:600 10px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a8f98;margin:0 0 6px}.adslot iframe{border:0;display:block;max-width:100%;background:transparent}.ad-b{min-height:72px}.ad-r{min-height:272px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Experience Letter Generator", "url": "https://invatek.in/experience-letter-generator", "description": "Prepare an experience letter format online for free. Add designation, service dates and a short note on work, then download a PDF. For genuine employers only.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Invatek"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who can issue an experience letter?", "acceptedAnswer": {"@type": "Answer", "text": "Only the employer where the person worked, through HR or an authorised signatory."}}, {"@type": "Question", "name": "Is an experience letter the same as a relieving letter?", "acceptedAnswer": {"@type": "Answer", "text": "No. A relieving letter confirms that you were released from duties. An experience letter records your role and period of service. Some firms combine them."}}, {"@type": "Question", "name": "Is it compulsory for an employer to give one?", "acceptedAnswer": {"@type": "Answer", "text": "Practice varies by contract and company policy. Ask HR politely, and take legal advice if it is refused without reason."}}, {"@type": "Question", "name": "What details should it contain?", "acceptedAnswer": {"@type": "Answer", "text": "Company name, employee name, designation, joining and last dates, a short note on work and conduct, and a signature with seal."}}, {"@type": "Question", "name": "What happens if someone forges one?", "acceptedAnswer": {"@type": "Answer", "text": "Fake experience documents can lead to termination and legal action. Always use real, verifiable service details."}}]}]}</script>
+
+</head><body class="cvpage">
+<div class="appbar">
+  <a class="brand" href="/" aria-label="Invatek home"><img src="icon-192.png" alt="" width="30" height="30"><span>Invatek</span></a>
+  <div class="barbtns"><a class="themebtn" id="homeBtn" href="/" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5.5 9.5V20h5v-6h3v6h5V9.5"/></svg><span class="tl">Home</span></a>
+    <button type="button" class="btn sm" id="installBtn" hidden>Install app</button>
+    <button type="button" class="themebtn" id="searchBtn" aria-label="Search tools and guides" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span class="tl">Search</span></button>
+    <button type="button" class="themebtn" id="shareBtn" aria-label="Share this page" title="Share this page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button>
+    <button type="button" class="themebtn" id="themeBtn" aria-label="Switch theme" title="Switch theme"><span id="themeIcon"></span><span class="tl" id="themeLbl">Light</span></button>
+  </div>
+</div>
+<button type="button" class="totop" id="toTop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="wrap">
+  <nav class="modetabs" aria-label="Main sections"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg>PDF tools</a><a href="/invoice-generator"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16l-3-2-2 2-2-2-2 2-2-2-3 2zM8 9h8M8 13h5"/></svg>Invoice</a><a href="/resume-maker" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg> Resume</a></nav>
+  <header class="pg"><h1>Free Experience Letter Generator</h1><p class="lead">Format an experience or service certificate for a former employee, with designation, dates of service and conduct. For use by real employers only.</p><span class="privacy">Worked out on your device. Nothing is uploaded.</span></header>
+  <nav class="fnav topnav" aria-label="Sections"><a href="/">All tools</a><a href="/invoice-generator">Invoice</a><a href="/articles">Articles</a><a href="/#guides">Guides</a><a href="/about">About</a><a href="/privacy-policy">Privacy</a><a href="/contact">Contact</a></nav>
+  <section class="panel hrpanel" id="hrapp" aria-label="Experience Letter Generator"></section>
+  <nav class="fnav" aria-label="Sections"><a href="/">All tools</a><a href="/invoice-generator">Invoice</a><a href="/articles">Articles</a><a href="/#guides">Guides</a><a href="/about">About</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></nav>
+  <div class="adslot ad-b" aria-label="Advertisement"><span class="adtag">Advertisement</span><iframe src="/ad-320x50.html" width="320" height="50" loading="lazy" scrolling="no" title="Advertisement" referrerpolicy="origin"></iframe></div>
+  <section class="panel doc seo" id="about-tool"><h2>About the Experience Letter Generator</h2><p>An experience letter, also called a service certificate, confirms that a person worked at a company in a given role for a given period. New employers and visa offices often ask for it along with the relieving letter. This tool helps an employer or HR team lay out that letter neatly.</p><p><b>Important:</b> an experience letter must only be issued by the real employer, for real service that the person actually completed, and it must be signed and stamped by an authorised person. Making a false letter to show fake experience is illegal and can lead to job loss or legal action. This tool is not legal advice.</p><h3>How to use it</h3><ol><li>Enter the <b>company name, address</b> and the date of issue.</li><li>Add the <b>employee name</b>, employee ID and <b>designation</b> held.</li><li>Fill in the <b>date of joining</b> and the <b>last working date</b> exactly as in your records.</li><li>Add a short line on <b>role and conduct</b>, in factual words.</li><li>Enter the <b>signatory name and title</b>, usually HR or a director.</li><li>Preview, click <b>Download PDF</b>, then print on letterhead, sign and stamp it.</li></ol><h3>An example</h3><p>Sunrise Traders Pvt Ltd issues a letter for Rohan Mehta, who worked as Accounts Executive from 1 April 2022 to 31 March 2025. HR checks the dates against payroll records, writes that he handled billing and reconciliation, and that his conduct was good. The HR manager signs it on company letterhead with the seal.</p><h3>Tips</h3><ul><li>Issue it only to a person who really worked for your company, and match dates to your records.</li><li>Never change dates, titles or pay to help someone. A false letter is illegal.</li><li>Print on company letterhead with a signature, stamp and contact details so it can be verified.</li><li>Keep the wording neutral and factual. Avoid praise you cannot support.</li><li>Give the experience letter with the relieving letter once notice and handover are complete.</li><li>Keep a copy, since future employers may call HR to check the details.</li></ul><div class="adslot ad-b" aria-label="Advertisement"><span class="adtag">Advertisement</span><iframe src="/ad-320x50.html" width="320" height="50" loading="lazy" scrolling="no" title="Advertisement" referrerpolicy="origin"></iframe></div>
+  <h3>Questions</h3><div class="faq"><h3>Who can issue an experience letter?</h3><p>Only the employer where the person worked, through HR or an authorised signatory.</p><h3>Is an experience letter the same as a relieving letter?</h3><p>No. A relieving letter confirms that you were released from duties. An experience letter records your role and period of service. Some firms combine them.</p><h3>Is it compulsory for an employer to give one?</h3><p>Practice varies by contract and company policy. Ask HR politely, and take legal advice if it is refused without reason.</p><h3>What details should it contain?</h3><p>Company name, employee name, designation, joining and last dates, a short note on work and conduct, and a signature with seal.</p><h3>What happens if someone forges one?</h3><p>Fake experience documents can lead to termination and legal action. Always use real, verifiable service details.</p></div><h3>हिंदी में</h3><p lang="hi">यह टूल असली नियोक्ता को पूर्व कर्मचारी के लिए अनुभव पत्र का फॉर्मेट बनाने में मदद करता है। इसमें पद, काम की अवधि और संक्षिप्त टिप्पणी लिखी जाती है। पत्र केवल असली सेवा के लिए, कंपनी के हस्ताक्षर और मुहर के साथ जारी करें। नकली अनुभव पत्र बनाना गैरकानूनी है। यह कानूनी सलाह नहीं है।</p><h3>Related guide</h3><ul><li><a href="/what-to-include-in-an-experience-letter">What to Include in an Experience Letter</a></li></ul><p>Everything is worked out in your browser and is not uploaded. Read the <a href="/privacy-policy">Privacy Policy</a>.</p></section>
+
+  
+
+  <section class="panel doc seo"><h2>PDF tools</h2><ul class="toolslist"><li><a href="/scan-to-pdf">Scan to PDF</a></li><li><a href="/text-to-pdf">Text to PDF</a></li><li><a href="/merge-pdf">Merge PDF</a></li><li><a href="/split-pdf">Split PDF</a></li><li><a href="/remove-pdf-pages">Remove pages</a></li><li><a href="/rotate-pdf">Rotate PDF</a></li><li><a href="/compress-pdf">Compress PDF</a></li><li><a href="/edit-pdf">Edit PDF</a></li><li><a href="/protect-pdf">Protect PDF</a></li><li><a href="/photos-to-pdf">Photos to PDF</a></li><li><a href="/word-to-pdf">Word to PDF</a></li><li><a href="/excel-to-pdf">Excel to PDF</a></li><li><a href="/pdf-to-excel">PDF to Excel</a></li><li><a href="/pdf-to-word">PDF to Word</a></li><li><a href="/qr-code-generator">QR Code</a></li><li><a href="/pdf-to-jpg">PDF to JPG</a></li><li><a href="/compress-image-to-kb">Compress image</a></li><li><a href="/resize-image">Resize image</a></li><li><a href="/add-page-numbers-to-pdf">Page numbers</a></li><li><a href="/watermark-pdf">Watermark PDF</a></li><li><a href="/organize-pdf">Organize PDF</a></li><li><a href="/crop-pdf">Crop PDF</a></li><li><a href="/unlock-pdf">Unlock PDF</a></li><li><a href="/ocr-pdf">OCR PDF</a></li><li><a href="/html-to-pdf">HTML to PDF</a></li><li><a href="/barcode-generator">Barcode Generator</a></li><li><a href="/html-code-viewer">HTML Code Viewer</a></li></ul></section>
+
+  <section class="panel doc seo" id="calcs"><h2>Calculators</h2><ul class="toolslist"><li><a href="/calculator">Calculator</a></li><li><a href="/age-calculator">Age Calculator</a></li><li><a href="/gst-calculator">GST Calculator</a></li><li><a href="/emi-calculator">EMI Calculator</a></li><li><a href="/stock-average-calculator">Stock Average Calculator</a></li><li><a href="/love-calculator">Love Calculator</a></li><li><a href="/sip-calculator">SIP Calculator</a></li></ul></section>
+
+  <section class="panel doc seo" id="hrlist"><h2>Resume and letters</h2><ul class="toolslist"><li><a href="/resume-maker">Resume Maker</a></li><li><a href="/resignation-letter-generator">Resignation Letter Generator</a></li><li><a href="/joining-letter-generator">Joining Letter Generator</a></li><li><a href="/offer-letter-generator">Offer Letter Generator</a></li><li><a href="/experience-letter-generator">Experience Letter Generator</a></li></ul></section>
+
+  <nav class="fnav" aria-label="Sections"><a href="/">All tools</a><a href="/invoice-generator">Invoice</a><a href="/articles">Articles</a><a href="/#guides">Guides</a><a href="/about">About</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></nav>
+
+  <div class="adslot ad-r" aria-label="Advertisement"><span class="adtag">Advertisement</span><iframe src="/ad-300x250.html" width="300" height="250" loading="lazy" scrolling="no" title="Advertisement" referrerpolicy="origin"></iframe></div>
+  <section class="support" aria-label="Support Invatek and advertise">
+<div class="scard"><p class="stitle">Support Invatek</p><p>If Invatek helped you, you can support it with any amount through UPI.</p><img class="upiqr" src="/upi-qr.jpg" alt="UPI QR code to support Invatek" width="220" height="220" loading="lazy" decoding="async"><small>Scan with any UPI app</small></div>
+<div class="scard sponsor" id="sponsor"><span class="adlbl">Sponsored</span><div id="sponsorbox" class="sponsorbox"><p class="stitle">Give your ads here</p><p>Reach people who work with PDF files every day.</p><a class="btn" href="mailto:vistavibes007@gmail.com?subject=Advertise%20on%20Invatek">Contact: vistavibes007@gmail.com</a></div></div>
+</section>
+<script>
+(function () {
+  var box = document.getElementById("sponsorbox"); if (!box || !window.fetch) return;
+  fetch("/sponsor.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !d.image || !/^(\/|https:\/\/)/.test(d.image)) return;
+    var img = document.createElement("img"); img.src = d.image; img.alt = d.alt || "Sponsored"; img.className = "sponsorimg"; img.loading = "lazy";
+    var node = img;
+    if (d.link && /^https:\/\//.test(d.link)) { var a = document.createElement("a"); a.href = d.link; a.target = "_blank"; a.rel = "sponsored nofollow noopener"; a.appendChild(img); node = a; }
+    box.textContent = ""; box.appendChild(node);
+  }).catch(function () {});
+})();
+</script>
+  <p class="foot">Password-protected PDFs cannot be opened here. To open a locked PDF, remove its password in the app that locked it first.</p>
+</div>
+
+<nav class="tabbar" id="tabbar2" aria-label="Main"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg>PDF tools</a><a href="/invoice-generator"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16l-3-2-2 2-2-2-2 2-2-2-3 2zM8 9h8M8 13h5"/></svg>Invoice</a><a href="/resume-maker" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg> Resume</a></nav>
+<script>
+window.INV_INDEX = [{"t": "Invatek home", "u": "/", "d": "All free PDF tools", "k": "home tools"}, {"t": "Scan to PDF", "u": "/scan-to-pdf", "d": "Scan documents to PDF with your phone camera. Removes shadows, keeps colour, lets you crop each page. Free, no sign up, files never uploaded.", "k": "camera scanner document photo scan tool"}, {"t": "Text to PDF", "u": "/text-to-pdf", "d": "Type or paste text and save it as a PDF. Works with English and Hindi. Free, no sign up, and nothing is uploaded.", "k": "type write note letter hindi tool"}, {"t": "Merge PDF", "u": "/merge-pdf", "d": "Combine several PDF files into one in the order you choose. Free, no sign up, and your files never leave your device.", "k": "combine join pdf files one tool"}, {"t": "Split PDF", "u": "/split-pdf", "d": "Extract chosen pages from a PDF, or save every page as its own file. Free, no sign up, and nothing is uploaded.", "k": "extract pages separate cut tool"}, {"t": "Remove pages", "u": "/remove-pdf-pages", "d": "Delete unwanted pages from a PDF in seconds. Free, no sign up, and your file is never uploaded.", "k": "delete pages blank tool"}, {"t": "Rotate PDF", "u": "/rotate-pdf", "d": "Turn PDF pages left or right with a preview of every page. Free, no sign up, and your file never leaves your device.", "k": "turn sideways upside down tool"}, {"t": "Compress PDF", "u": "/compress-pdf", "d": "Make a PDF smaller for email, WhatsApp or online forms. Three levels, shows the new size, free, no sign up, and your file is never uploaded.", "k": "reduce size smaller shrink kb mb 100kb 200kb 500kb upload form tool"}, {"t": "Edit PDF", "u": "/edit-pdf", "d": "Change text in a PDF, add your signature, write, draw, highlight or cover text. Free, no sign up, and your file stays on your device.", "k": "change text sign signature fill form draw highlight tool"}, {"t": "Protect PDF", "u": "/protect-pdf", "d": "Lock a PDF with a password so only people who know it can open it. Strong AES 256 encryption, free, no sign up, and your file never leaves your device.", "k": "password lock secure encrypt tool"}, {"t": "Photos to PDF", "u": "/photos-to-pdf", "d": "Turn JPG, PNG or WebP photos into one PDF, one photo per page. Free, no sign up, and nothing is uploaded.", "k": "jpg png image picture convert tool"}, {"t": "Word to PDF", "u": "/word-to-pdf", "d": "Convert a Word (.docx) file to PDF in your browser. Free, no sign up, and your document is never uploaded.", "k": "docx doc convert tool"}, {"t": "Excel to PDF", "u": "/excel-to-pdf", "d": "Convert Excel (.xlsx, .xls) or CSV files to PDF, one section per sheet. Free, no sign up, and nothing is uploaded.", "k": "xlsx csv sheet convert tool"}, {"t": "PDF to Excel", "u": "/pdf-to-excel", "d": "Pull tables and text from a PDF or a photo into an Excel file. Reads scanned pages with OCR in English and Hindi. Free and private.", "k": "table ocr convert xlsx tool"}, {"t": "PDF to Word", "u": "/pdf-to-word", "d": "Turn a PDF or a photo into an editable Word file. Reads scans with OCR in English and Hindi. Free, no sign up, and private.", "k": "docx ocr editable convert tool"}, {"t": "QR Code", "u": "/qr-code-generator", "d": "Make a QR code from any link or text and save it as PNG or SVG. Free, no sign up, and everything happens on your device.", "k": "qr link scan generate code tool"}, {"t": "PDF to JPG", "u": "/pdf-to-jpg", "d": "Turn every page of a PDF into a JPG or PNG picture. Free, no sign up, and your file stays on your device.", "k": "pdf to image picture png jpeg photo save pages tool"}, {"t": "Compress image", "u": "/compress-image-to-kb", "d": "Reduce a photo or signature to the exact size in KB that your form asks for. Free, no sign up, nothing is uploaded.", "k": "reduce photo size kb 20kb 50kb 100kb signature form exam upload image compress tool"}, {"t": "Resize image", "u": "/resize-image", "d": "Resize a photo to the width and height you need, or save it as JPG, PNG or WebP. Free and private, it works on your device.", "k": "photo width height pixels passport size change dimension jpg png webp tool"}, {"t": "Page numbers", "u": "/add-page-numbers-to-pdf", "d": "Put page numbers on every page of a PDF. Choose the place and the look. Free, no sign up, and your file stays on your device.", "k": "page number numbering pdf tool"}, {"t": "Watermark PDF", "u": "/watermark-pdf", "d": "Write a word such as CONFIDENTIAL or your name across every page of a PDF. Free, no sign up, and private.", "k": "watermark confidential draft stamp text pdf tool"}, {"t": "Organize PDF", "u": "/organize-pdf", "d": "Rearrange PDF pages by dragging them. Turn, copy or delete pages and save a new PDF. Free, no sign up, files never uploaded.", "k": "rearrange reorder pages arrange drag delete rotate copy sort tool"}, {"t": "Crop PDF", "u": "/crop-pdf", "d": "Crop PDF pages by dragging a box or typing the margins. Remove white borders from scans. Free, no sign up, private.", "k": "trim margin cut edges white border tool"}, {"t": "Unlock PDF", "u": "/unlock-pdf", "d": "Remove the password from a PDF you own. Type the password once and save a copy that opens without it. Free and private.", "k": "remove password decrypt open locked tool"}, {"t": "OCR PDF", "u": "/ocr-pdf", "d": "Turn a scanned PDF or photo into a searchable PDF with OCR. Find and copy text. English and Hindi. Free, private, no sign up.", "k": "searchable scanned text recognition find copy image to text tool"}, {"t": "HTML to PDF", "u": "/html-to-pdf", "d": "Convert HTML code or an .html file to PDF. Choose page size and margins, preview the page and save. Free and private.", "k": "web page code convert print webpage tool"}, {"t": "Barcode Generator", "u": "/barcode-generator", "d": "Make a barcode online and save it as PNG, SVG or PDF. Supports Code 128, EAN-13 and UPC-A. Free, no sign up, made on your device.", "k": "barcode ean upc code128 generate label product stock tool"}, {"t": "Invoice Generator", "u": "/invoice-generator", "d": "Make a GST or normal invoice and download it as a PDF. Add items, CGST, SGST, IGST, discount, notes and logo. Free, no sign up, saved on your device.", "k": "gst bill billing tax invoice cgst sgst igst vyapar invoice business bill"}, {"t": "Quotation Maker", "u": "/quotation-generator", "d": "Make a professional quotation or estimate with items, GST, discount and validity date. Download as PDF or share on WhatsApp. Free and private.", "k": "quote estimate price offer invoice business bill"}, {"t": "Sales Order Maker", "u": "/sales-order-generator", "d": "Make a sales order with items, quantity, GST and delivery date. Download as PDF or share on WhatsApp. Free, no sign up.", "k": "order confirm invoice business bill"}, {"t": "Proforma Invoice Maker", "u": "/proforma-invoice-generator", "d": "Make a proforma invoice with items, GST and advance amount. Download as PDF or share on WhatsApp. Free, private and no sign up.", "k": "advance pro forma invoice business bill"}, {"t": "Payment Receipt Maker", "u": "/payment-receipt-generator", "d": "Make a payment receipt for cash, UPI, bank transfer or cheque. Shows amount in words. Download as PDF or share on WhatsApp. Free and private.", "k": "cash upi receipt payment invoice business bill"}, {"t": "Rent Receipt Generator", "u": "/rent-receipt-generator", "d": "Make rent receipts for HRA claims. Pick the months, rent and landlord PAN and download all receipts in one PDF. Free, no sign up, private.", "k": "hra house rent allowance landlord tenant invoice business bill"}, {"t": "Salary Slip Generator", "u": "/salary-slip-generator", "d": "Make a monthly salary slip with earnings, deductions, net pay and amount in words. Download as PDF. Free, private, no sign up.", "k": "payslip pay slip salary employee invoice business bill"}, {"t": "HTML Code Viewer", "u": "/html-code-viewer", "d": "Write HTML, CSS and JavaScript and see the result live with a console. Also view code in Python, Java, C, SQL and more with colours. Free and private.", "k": "code editor javascript css run playground python java syntax highlight viewer console"}, {"t": "PDF guides and articles", "u": "/articles", "d": "How to guides for everyday PDF jobs", "k": "articles blog help how to"}, {"t": "How to merge PDF files on your phone", "u": "/how-to-merge-pdf-files-on-phone", "d": "Learn how to combine several PDF files into one on Android or iPhone without installing an app. Step by step, free, and private.", "k": "guide article how to"}, {"t": "How to compress a PDF without losing quality", "u": "/how-to-compress-pdf-without-losing-quality", "d": "Make a PDF smaller for email, WhatsApp or online forms. Learn what changes the size of a PDF and how to compress it free on your phone.", "k": "guide article how to"}, {"t": "Reduce PDF size for online forms and uploads", "u": "/reduce-pdf-size-for-online-forms", "d": "Upload failed because the file is too big? Learn how to bring a PDF under a form's size limit using free tools on your phone.", "k": "guide article how to"}, {"t": "How to convert photos to PDF on your phone", "u": "/convert-photos-to-pdf-on-android", "d": "Turn JPG or PNG photos into one PDF file on your phone. No app needed, free, and your photos stay private.", "k": "guide article how to"}, {"t": "How to scan documents to PDF with your phone", "u": "/scan-documents-to-pdf-with-phone", "d": "Use your phone camera as a scanner. Remove shadows, crop pages and save a clean PDF. Free and private, no app needed.", "k": "guide article how to"}, {"t": "How to password protect a PDF", "u": "/how-to-password-protect-a-pdf", "d": "Lock a PDF with a password before you share it. Learn how password protection works and how to do it free, without uploading your file.", "k": "guide article how to"}, {"t": "How to split a PDF and extract pages", "u": "/how-to-split-pdf-and-extract-pages", "d": "Pull out only the pages you need from a PDF, or save every page as its own file. Free, private and works on your phone.", "k": "guide article how to"}, {"t": "How to rotate PDF pages", "u": "/how-to-rotate-pdf-pages", "d": "Fix sideways or upside down PDF pages and save the corrected file. Free, with a preview of every page.", "k": "guide article how to"}, {"t": "How to convert Word to PDF", "u": "/how-to-convert-word-to-pdf", "d": "Turn a Word (.docx) file into a PDF that looks the same on every device. Free and private, nothing is uploaded.", "k": "guide article how to"}, {"t": "How to convert Excel to PDF", "u": "/how-to-convert-excel-to-pdf", "d": "Turn an Excel or CSV spreadsheet into a PDF anyone can open. Free, private and works on your phone.", "k": "guide article how to"}, {"t": "How to convert PDF to Word", "u": "/how-to-convert-pdf-to-word", "d": "Get the text out of a PDF, even a scan, into a Word file you can edit. Works in English and Hindi, free and private.", "k": "guide article how to"}, {"t": "How to sign a PDF on your phone", "u": "/how-to-sign-a-pdf-on-your-phone", "d": "Add your signature, text and dates to a PDF on your phone. No printer, no scanner and no app needed.", "k": "guide article how to"}, {"t": "How to remove pages from a PDF", "u": "/how-to-remove-pages-from-a-pdf", "d": "Delete blank, duplicate or private pages from a PDF and save a clean copy. Free and nothing is uploaded.", "k": "guide article how to"}, {"t": "Are online PDF tools safe to use?", "u": "/are-online-pdf-tools-safe", "d": "Many PDF websites upload your files to a server. Learn the risks, how to spot safer tools, and what to do with private documents.", "k": "guide article how to"}, {"t": "PDF vs JPG: which one should you use?", "u": "/pdf-vs-jpg-which-format-to-use", "d": "Understand the difference between PDF and JPG, when each is better, and how to convert between them for forms and sharing.", "k": "guide article how to"}, {"t": "How to make a resume PDF that looks professional", "u": "/how-to-make-a-resume-pdf", "d": "Save your resume as a clean PDF that opens the same on every phone and computer. Tips on file name, size and layout.", "k": "guide article how to"}, {"t": "How to send all documents as one PDF", "u": "/send-documents-as-one-pdf-for-job-applications", "d": "Combine resume, certificates and ID proof into a single tidy PDF for job and college applications. Free, on your phone.", "k": "guide article how to"}, {"t": "How to convert a PDF table to Excel", "u": "/how-to-convert-pdf-table-to-excel", "d": "Move a table from a PDF or a photo into Excel so you can sort and calculate. Reads scans with OCR, free and private.", "k": "guide article how to"}, {"t": "How to fill a PDF form on your phone", "u": "/how-to-add-text-to-a-pdf-form", "d": "Type your answers on top of a PDF form, add ticks and a date, and save the filled form. Free, no app needed.", "k": "guide article how to"}, {"t": "How to send a large PDF on WhatsApp and email", "u": "/how-to-send-large-pdf-on-whatsapp-and-email", "d": "PDF too big to send? Learn how to shrink it, split it or share it in parts so it goes through on WhatsApp and email.", "k": "guide article how to"}, {"t": "How to turn text into a PDF", "u": "/text-to-pdf-write-notes-and-letters", "d": "Type or paste text and save it as a neat A4 PDF. Works for English and Hindi. Free and private.", "k": "guide article how to"}, {"t": "How to edit text in a PDF", "u": "/how-to-edit-text-in-a-pdf", "d": "Change a name, date or number in a PDF without special software. Learn how to edit PDF text online for free and what limits to expect.", "k": "guide article how to"}, {"t": "How to make a QR code for a link", "u": "/how-to-make-a-qr-code-for-a-link", "d": "Create a QR code for a website, WhatsApp link or any text, test it, and print or share it. Simple steps and tips for scannable codes.", "k": "guide article how to"}, {"t": "How to convert a PDF to JPG", "u": "/how-to-convert-pdf-to-jpg", "d": "Save PDF pages as JPG or PNG pictures on your phone or computer. Simple steps, tips for good quality and small files.", "k": "guide article how to"}, {"t": "How to reduce image size to 50 KB", "u": "/how-to-reduce-image-size-to-50-kb", "d": "Make a photo or signature small enough for an exam or job form. Type the size in KB and save the smaller picture.", "k": "guide article how to"}, {"t": "How to resize a photo for a form", "u": "/how-to-resize-a-photo-for-a-form", "d": "Change the width and height of a photo for a form, ID or profile. Includes passport photo size and tips to avoid a stretched face.", "k": "guide article how to"}, {"t": "How to add page numbers to a PDF", "u": "/how-to-add-page-numbers-to-a-pdf", "d": "Put page numbers on a PDF report or assignment. Choose the place, the look and the first number.", "k": "guide article how to"}, {"t": "How to add a watermark to a PDF", "u": "/how-to-add-a-watermark-to-a-pdf", "d": "Write a word such as CONFIDENTIAL, DRAFT or your name across every page of a PDF, free and on your own device.", "k": "guide article how to"}, {"t": "How to make a GST invoice", "u": "/how-to-make-a-gst-invoice", "d": "Learn what a GST invoice should show, how CGST, SGST and IGST differ and how to make an invoice PDF free on your phone.", "k": "guide article how to"}, {"t": "How to make a rent receipt for an HRA claim", "u": "/how-to-make-a-rent-receipt-for-hra", "d": "Learn what a rent receipt should show for an HRA claim and make monthly rent receipts in one PDF, free on your phone.", "k": "guide article how to"}, {"t": "Quotation vs proforma invoice vs invoice", "u": "/quotation-vs-proforma-invoice-vs-invoice", "d": "Understand the difference between a quotation, a sales order, a proforma invoice and a tax invoice, and when to use each.", "k": "guide article how to"}, {"t": "How to unlock a PDF and remove its password", "u": "/how-to-unlock-a-pdf-with-password", "d": "Remove the password from a PDF you own so it opens without asking. Step by step, free, and your file stays on your device.", "k": "guide article how to"}, {"t": "How to make a scanned PDF searchable", "u": "/how-to-make-a-scanned-pdf-searchable", "d": "Turn a scanned PDF or photo into a PDF where you can search and copy text. Free OCR in your browser, English and Hindi.", "k": "guide article how to"}, {"t": "How to rearrange pages in a PDF", "u": "/how-to-rearrange-pdf-pages", "d": "Change the order of PDF pages, turn sideways pages and remove pages you do not need, all in one place. Free and private.", "k": "guide article how to"}, {"t": "How to convert HTML to PDF", "u": "/how-to-convert-html-to-pdf", "d": "Turn HTML code or an .html file into a PDF. Two ways: a picture PDF for any browser and a print method that keeps text selectable.", "k": "guide article how to"}, {"t": "About Invatek", "u": "/about", "d": "Invatek is a set of free PDF tools that work in your browser. Learn who we are and how your files stay private.", "k": "legal info"}, {"t": "Privacy Policy", "u": "/privacy-policy", "d": "How Invatek handles your files, cookies and advertising. Your files are processed in your browser and are not uploaded.", "k": "legal info"}, {"t": "Terms of Use", "u": "/terms", "d": "The terms for using Invatek's free PDF tools.", "k": "legal info"}, {"t": "Contact Invatek", "u": "/contact", "d": "How to reach Invatek for help, feedback or tool requests.", "k": "legal info"}, {"t": "Calculator", "u": "/calculator", "d": "Everyday sums with brackets, percent and history. Free, no sign up, worked out on your device.", "k": "calculator simple sum add subtract multiply divide percent brackets tool"}, {"t": "Age Calculator", "u": "/age-calculator", "d": "Exact age in years, months and days, next birthday. Free, no sign up, worked out on your device.", "k": "age calculator date of birth dob birthday years months days tool"}, {"t": "GST Calculator", "u": "/gst-calculator", "d": "Add or remove GST, with CGST, SGST and IGST. Free, no sign up, worked out on your device.", "k": "gst calculator india cgst sgst igst inclusive exclusive tax invoice tool"}, {"t": "EMI Calculator", "u": "/emi-calculator", "d": "Monthly EMI, total interest and yearly schedule. Free, no sign up, worked out on your device.", "k": "emi calculator loan home car personal interest tenure monthly installment tool"}, {"t": "Stock Average Calculator", "u": "/stock-average-calculator", "d": "Average buy price of shares, plan buying more. Free, no sign up, worked out on your device.", "k": "stock average calculator share average price averaging down buy more profit loss tool"}, {"t": "Love Calculator", "u": "/love-calculator", "d": "Love percent and FLAMES game for two names (for fun). Free, no sign up, worked out on your device.", "k": "love calculator flames game names compatibility fun tool"}, {"t": "SIP Calculator", "u": "/sip-calculator", "d": "Monthly SIP growth with step-up and lumpsum. Free, no sign up, worked out on your device.", "k": "sip calculator mutual fund monthly investment returns step up lumpsum wealth tool"}, {"t": "Resume Maker", "u": "/resume-maker", "d": "Build a one-page CV with templates and PDF. Free, no sign up, made on your device.", "k": "resume maker free cv builder online resume template pdf download one page resume fresher resume ats friendly cv tool"}, {"t": "Resignation Letter Generator", "u": "/resignation-letter-generator", "d": "Polite resignation letter with notice period, PDF. Free, no sign up, made on your device.", "k": "resignation letter generator resignation letter format notice period last working day resign from job letter pdf free tool"}, {"t": "Joining Letter Generator", "u": "/joining-letter-generator", "d": "Joining letter with date, role and documents. Free, no sign up, made on your device.", "k": "joining letter generator joining letter format date of joining letter new employee joining confirmation letter pdf tool"}, {"t": "Offer Letter Generator", "u": "/offer-letter-generator", "d": "Job offer letter with CTC, probation, acceptance. Free, no sign up, made on your device.", "k": "offer letter generator job offer letter format salary ctc joining date probation acceptance letter pdf hr template tool"}, {"t": "Experience Letter Generator", "u": "/experience-letter-generator", "d": "Experience certificate format for real employers. Free, no sign up, made on your device.", "k": "experience letter generator experience certificate format service certificate employment letter relieving pdf hr free tool"}, {"t": "How to Use the Percent Key and Brackets on a Calculator", "u": "/how-to-use-the-percent-key-and-brackets-on-a-calculator", "d": "Learn how the percent key and brackets work on a calculator, with simple examples for discounts, margins and bills.", "k": "guide how to calculator"}, {"t": "How to Calculate Your Exact Age in Years, Months and Days", "u": "/how-to-calculate-your-exact-age", "d": "How to work out exact age from a date of birth, by hand or with a tool. Includes the borrowing method, age limits on forms and leap year birthdays.", "k": "guide how to age calculator"}, {"t": "How to Calculate GST on a Bill: Adding It and Taking It Out", "u": "/how-to-calculate-gst-on-a-bill", "d": "How to add GST to a price and how to remove GST from a GST-inclusive total, with CGST, SGST and IGST explained for small business bills.", "k": "guide how to gst calculator"}, {"t": "How to Calculate EMI on a Loan and What It Means for Total Interest", "u": "/how-to-calculate-emi-on-a-loan", "d": "How EMI is calculated for home, car and personal loans, with a worked example and tips to reduce total interest.", "k": "guide how to emi calculator"}, {"t": "How to Average Down a Stock and Find Your Average Buy Price", "u": "/how-to-average-down-a-stock", "d": "How to calculate average buy price of shares, how averaging down changes it, and what to think about before buying more.", "k": "guide how to stock average calculator"}, {"t": "How the Love Calculator and the FLAMES Game Work", "u": "/how-the-love-calculator-and-flames-game-work", "d": "How the FLAMES game works step by step, what the letters mean, and how an online love calculator makes its percentage. Just for fun.", "k": "guide how to love calculator"}, {"t": "How SIP Returns Are Calculated, With a Worked Example", "u": "/how-sip-returns-are-calculated", "d": "How SIP returns are calculated month by month, with examples for 10 and 20 years, step-up SIP and lumpsum, and what the estimate leaves out.", "k": "guide how to sip calculator"}, {"t": "How to Write a Resume Objective or Summary Line", "u": "/how-to-write-a-resume-objective", "d": "Learn how to write a resume objective or summary for freshers and experienced people, with simple examples for different roles and common mistakes to avoid.", "k": "guide how to resume maker"}, {"t": "How to Write a Resignation Letter", "u": "/how-to-write-a-resignation-letter", "d": "A plain guide to writing a resignation letter in India: structure, notice period, tone, what not to write, handing over, relieving letter and full-and-final.", "k": "guide how to resignation letter generator"}, {"t": "Offer Letter vs Appointment Letter vs Joining Letter", "u": "/offer-letter-vs-appointment-letter-vs-joining-letter", "d": "Understand the difference between an offer letter, appointment letter and joining letter, what each contains, their usual order, and what to check before you accept.", "k": "guide how to offer letter generator"}, {"t": "What to Include in an Experience Letter", "u": "/what-to-include-in-an-experience-letter", "d": "What a proper experience letter should contain, how it differs from a relieving letter, how to ask for one politely, and why fake or edited letters are illegal.", "k": "guide how to experience letter generator"}];
+
+(function () {
+  var D = window.INV_INDEX || [], btn = document.getElementById("searchBtn"); if (!btn) return;
+  var STOP = { a: 1, an: 1, the: 1, to: 1, of: 1, for: 1, in: 1, on: 1, my: 1, how: 1, do: 1, i: 1, and: 1, is: 1, it: 1, me: 1, with: 1 };
+  var box = null, inp = null, list = null, lastFocus = null;
+  function words(q) { return (q || "").toLowerCase().split(/[^a-z0-9\u0900-\u097f]+/).filter(function (w) { return w && !STOP[w]; }); }
+  function rank(q) {
+    var ws = words(q); if (!ws.length) return [];
+    return D.map(function (e) {
+      var t = e.t.toLowerCase(), h = t + " " + (e.k || "").toLowerCase() + " " + (e.d || "").toLowerCase(), sc = 0;
+      ws.forEach(function (w) { if (t.indexOf(w) >= 0) sc += 3; else if (h.indexOf(w) >= 0) sc += 1; });
+      return { e: e, s: sc };
+    }).filter(function (r) { return r.s > 0; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 8).map(function (r) { return r.e; });
+  }
+  function show(q) {
+    list.innerHTML = "";
+    var items = q.trim() ? rank(q) : D.filter(function (e) { return ["/compress-pdf", "/merge-pdf", "/scan-to-pdf", "/qr-code-generator", "/protect-pdf"].indexOf(e.u) >= 0; });
+    if (!items.length) { var li0 = document.createElement("li"); li0.className = "srchhint"; li0.textContent = "No match. Try a word like compress, merge, scan, password or QR."; list.appendChild(li0); return; }
+    if (!q.trim()) { var h = document.createElement("li"); h.className = "srchhint"; h.textContent = "Popular tools"; list.appendChild(h); }
+    items.forEach(function (e) {
+      var li = document.createElement("li"), a = document.createElement("a"), b = document.createElement("b"), s = document.createElement("small");
+      a.href = e.u; b.textContent = e.t; s.textContent = e.d; a.appendChild(b); a.appendChild(s); li.appendChild(a); list.appendChild(li);
+    });
+  }
+  function close() { if (box) { box.remove(); box = null; document.body.style.overflow = ""; if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} } } }
+  function open() {
+    if (box) return; lastFocus = document.activeElement;
+    box = document.createElement("div"); box.className = "srch"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Search");
+    var card = document.createElement("div"); card.className = "srchbox"; var row = document.createElement("div"); row.className = "srchrow";
+    inp = document.createElement("input"); inp.type = "search"; inp.setAttribute("aria-label", "Search tools and guides"); inp.autocomplete = "off"; inp.spellcheck = false; inp.setAttribute("enterkeyhint", "search");
+    inp.placeholder = "Search, e.g. compress pdf to 200 KB";
+    var x = document.createElement("button"); x.type = "button"; x.className = "btn ghost sm"; x.textContent = "Close"; x.addEventListener("click", close);
+    row.appendChild(inp); row.appendChild(x); list = document.createElement("ul"); list.className = "srchlist";
+    card.appendChild(row); card.appendChild(list); box.appendChild(card); document.body.appendChild(box); document.body.style.overflow = "hidden";
+    box.addEventListener("click", function (e) { if (e.target === box) close(); });
+    inp.addEventListener("input", function () { show(inp.value); });
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { var f = list.querySelector("a"); if (f) location.href = f.getAttribute("href"); } });
+    show(""); inp.focus();
+  }
+  btn.addEventListener("click", open);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") close();
+    else if (e.key === "/" && !box && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "")) { e.preventDefault(); open(); }
+  });
+})();
+(function () {
+  function $(id) { return document.getElementById(id); }
+  var toastTimer;
+  function toast(t) { var e = $("toast"); e.textContent = t; e.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(function () { e.hidden = true; }, 2600); }
+/* share the site, back to top */
+  (function () {
+    var URL_SITE = (function () { var c = document.querySelector('link[rel="canonical"]'); return (c && c.href) ? c.href : location.href.split("#")[0]; })();
+    var IS_HOME = (location.pathname === "/" || /index\.html$/.test(location.pathname));
+    $("shareBtn").addEventListener("click", async function () {
+      var data = IS_HOME ? { title: "Invatek: Free PDF tools", text: "Free PDF tools: merge, split, scan, convert and edit PDFs. Your files never leave your phone.", url: URL_SITE } : { title: document.title, text: "Free on Invatek, no sign up. Your files stay on your phone.", url: URL_SITE };
+      try {
+        if (navigator.share) { await navigator.share(data); return; }
+        if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(URL_SITE); toast("Link copied"); return; }
+        toast(URL_SITE);
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+        try { await navigator.clipboard.writeText(URL_SITE); toast("Link copied"); } catch (e2) { toast(URL_SITE); }
+      }
+    });
+    var tt = $("toTop"), ticking = false;
+    function check() { ticking = false; tt.hidden = (window.scrollY || document.documentElement.scrollTop) < 500; }
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
+    tt.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+    check();
+  })();
+
+  /* theme: Light / Dark (first visit follows the phone setting, then remembers the choice) */
+  (function () {
+    var KEY = "inv-theme", names = { light: "Light", dark: "Dark" };
+    var ICONS = {
+      light: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',
+      dark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>' };
+    function system() { return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
+    function get() { try { var m = localStorage.getItem(KEY); if (m === "light" || m === "dark") return m; } catch (e) {} return system(); }
+    function apply(m) {
+      document.documentElement.setAttribute("data-theme", m);
+      var t = document.querySelector('meta[name="theme-color"]'); if (t) t.setAttribute("content", m === "dark" ? "#0C1613" : "#0F6B5C");
+      var b = $("themeBtn"); if (!b) return;
+      $("themeIcon").innerHTML = ICONS[m]; $("themeLbl").textContent = names[m];
+      b.setAttribute("aria-label", "Theme: " + names[m] + ". Tap to switch.");
+    }
+    apply(get());
+    $("themeBtn").addEventListener("click", function () {
+      var m = get() === "dark" ? "light" : "dark";
+      try { localStorage.setItem(KEY, m); } catch (e) {}
+      apply(m);
+    });
+  })();
+
+  /* bottom tab highlight */
+  (function () {
+    var links = document.querySelectorAll("#tabbar a"); if (!links.length || !("IntersectionObserver" in window)) return;
+    function mark(id) { for (var i = 0; i < links.length; i++) links[i].classList.toggle("on", links[i].getAttribute("data-sec") === id); }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) mark(e.target.id === "panel" ? "tools-top" : e.target.id); }); }, { rootMargin: "-40% 0px -50% 0px" });
+    ["panel", "guides", "about", "contact"].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  })();
+})();
+</script>
+<script>
+/* Invatek document engine: text layout, auto-fit, canvas preview, PDF export. */
+var HRC = (function () {
+  "use strict";
+  var CODES = [32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 8226, 8211, 8212, 8216, 8217, 8220, 8221, 8230, 8364], WID = {"H": [278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584, 278, 333, 556, 556, 556, 556, 260, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 556, 537, 278, 333, 333, 365, 556, 834, 834, 834, 611, 667, 667, 667, 667, 667, 667, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 500, 556, 556, 556, 556, 278, 278, 278, 278, 556, 556, 556, 556, 556, 556, 556, 584, 611, 556, 556, 556, 556, 500, 556, 500, 350, 556, 1000, 222, 222, 333, 333, 1000, 556], "HB": [278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611, 975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556, 333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584, 278, 333, 556, 556, 556, 556, 280, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 611, 556, 278, 333, 333, 365, 556, 834, 834, 834, 611, 722, 722, 722, 722, 722, 722, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 556, 556, 556, 556, 556, 278, 278, 278, 278, 611, 611, 611, 611, 611, 611, 611, 584, 611, 611, 611, 611, 611, 556, 611, 556, 350, 556, 1000, 278, 278, 500, 500, 1000, 556], "HI": [278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584, 278, 333, 556, 556, 556, 556, 260, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 556, 537, 278, 333, 333, 365, 556, 834, 834, 834, 611, 667, 667, 667, 667, 667, 667, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 500, 556, 556, 556, 556, 278, 278, 278, 278, 556, 556, 556, 556, 556, 556, 556, 584, 611, 556, 556, 556, 556, 500, 556, 500, 350, 556, 1000, 222, 222, 333, 333, 1000, 556], "T": [250, 333, 408, 500, 500, 833, 778, 180, 333, 333, 500, 564, 250, 333, 250, 278, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 278, 278, 564, 564, 564, 444, 921, 722, 667, 667, 722, 611, 556, 722, 722, 333, 389, 722, 611, 889, 722, 722, 556, 722, 667, 556, 611, 722, 722, 944, 722, 722, 611, 333, 278, 333, 469, 500, 333, 444, 500, 444, 500, 444, 333, 500, 500, 278, 278, 500, 278, 778, 500, 500, 500, 500, 333, 389, 278, 500, 500, 722, 500, 500, 444, 480, 200, 480, 541, 250, 333, 500, 500, 500, 500, 200, 500, 333, 760, 276, 500, 564, 333, 760, 333, 400, 564, 300, 300, 333, 500, 453, 250, 333, 300, 310, 500, 750, 750, 750, 444, 722, 722, 722, 722, 722, 722, 889, 667, 611, 611, 611, 611, 333, 333, 333, 333, 722, 722, 722, 722, 722, 722, 722, 564, 722, 722, 722, 722, 722, 722, 556, 500, 444, 444, 444, 444, 444, 444, 667, 444, 444, 444, 444, 444, 278, 278, 278, 278, 500, 500, 500, 500, 500, 500, 500, 564, 500, 500, 500, 500, 500, 500, 500, 500, 350, 500, 1000, 333, 333, 444, 444, 1000, 500], "TB": [250, 333, 555, 500, 500, 1000, 833, 278, 333, 333, 500, 570, 250, 333, 250, 278, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 333, 333, 570, 570, 570, 500, 930, 722, 667, 722, 722, 667, 611, 778, 778, 389, 500, 778, 667, 944, 722, 778, 611, 778, 722, 556, 667, 722, 722, 1000, 722, 722, 667, 333, 278, 333, 581, 500, 333, 500, 556, 444, 556, 444, 333, 500, 556, 278, 333, 556, 278, 833, 556, 500, 556, 556, 444, 389, 333, 556, 500, 722, 500, 500, 444, 394, 220, 394, 520, 250, 333, 500, 500, 500, 500, 220, 500, 333, 747, 300, 500, 570, 333, 747, 333, 400, 570, 300, 300, 333, 556, 540, 250, 333, 300, 330, 500, 750, 750, 750, 500, 722, 722, 722, 722, 722, 722, 1000, 722, 667, 667, 667, 667, 389, 389, 389, 389, 722, 722, 778, 778, 778, 778, 778, 570, 778, 722, 722, 722, 722, 722, 611, 556, 500, 500, 500, 500, 500, 500, 722, 444, 444, 444, 444, 444, 278, 278, 278, 278, 500, 556, 500, 500, 500, 500, 500, 570, 500, 556, 556, 556, 556, 500, 556, 500, 350, 500, 1000, 333, 333, 500, 500, 1000, 500], "TI": [250, 333, 420, 500, 500, 833, 778, 214, 333, 333, 500, 675, 250, 333, 250, 278, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 333, 333, 675, 675, 675, 500, 920, 611, 611, 667, 722, 611, 611, 722, 722, 333, 444, 667, 556, 833, 667, 722, 611, 722, 611, 500, 556, 722, 611, 833, 611, 556, 556, 389, 278, 389, 422, 500, 333, 500, 500, 444, 500, 444, 278, 500, 500, 278, 278, 444, 278, 722, 500, 500, 500, 500, 389, 389, 278, 500, 444, 667, 444, 444, 389, 400, 275, 400, 541, 250, 389, 500, 500, 500, 500, 275, 500, 333, 760, 276, 500, 675, 333, 760, 333, 400, 675, 300, 300, 333, 500, 523, 250, 333, 300, 310, 500, 750, 750, 750, 500, 611, 611, 611, 611, 611, 611, 889, 667, 611, 611, 611, 611, 333, 333, 333, 333, 722, 667, 722, 722, 722, 722, 722, 675, 722, 722, 722, 722, 722, 556, 611, 500, 500, 500, 500, 500, 500, 500, 667, 444, 444, 444, 444, 444, 278, 278, 278, 278, 500, 500, 500, 500, 500, 500, 500, 675, 500, 500, 500, 500, 500, 444, 500, 444, 350, 500, 889, 333, 333, 556, 556, 889, 500]};
+  var IDX = {}; CODES.forEach(function (c, i) { IDX[c] = i; });
+  var A4 = { W: 595.28, H: 841.89 };
+  var api = { bad: false, A4: A4 };
+
+  function clean(s) {
+    s = String(s == null ? "" : s).replace(/\r/g, "").replace(/₹/g, "Rs. ").replace(/ /g, " ").replace(/[‐‑‒−]/g, "-").replace(/′/g, "'").replace(/\t/g, " ");
+    var o = "";
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c === 10 || IDX[c] !== undefined) o += s.charAt(i);
+      else if ((c >= 0x200B && c <= 0x200D) || c === 0xFE0F || (c >= 0xD800 && c <= 0xDFFF)) { if (c >= 0xD800 && c <= 0xDBFF) { o += "?"; api.bad = true; } }
+      else { o += "?"; api.bad = true; }
+    }
+    return o;
+  }
+  function tw(f, s, size) {
+    var w = WID[f], t = 0;
+    for (var i = 0; i < s.length; i++) { var k = IDX[s.charCodeAt(i)]; t += k === undefined ? 556 : w[k]; }
+    return t * size / 1000;
+  }
+  function wrap(f, size, text, maxW) {
+    var out = [], paras = String(text).split("\n");
+    paras.forEach(function (p) {
+      if (!p.trim()) { out.push(""); return; }
+      var words = p.split(/ +/).filter(Boolean), line = "";
+      words.forEach(function (w) {
+        var t = line ? line + " " + w : w;
+        if (tw(f, t, size) <= maxW || !line) {
+          if (!line && tw(f, w, size) > maxW) {
+            var chunk = "";
+            for (var i = 0; i < w.length; i++) {
+              if (tw(f, chunk + w[i], size) > maxW && chunk) { out.push(chunk); chunk = ""; }
+              chunk += w[i];
+            }
+            line = chunk;
+          } else line = t;
+        } else { out.push(line); line = w; }
+      });
+      if (line) out.push(line);
+    });
+    return out;
+  }
+
+  /* ---------- layout builder ---------- */
+  function Builder(o) {
+    var B = { pages: [[]], o: o, y: o.top, x0: o.left, x1: o.W - o.right, cur: 0, gaps: 0, ok: true, onNew: null };
+    B.op = function (op) { B.pages[B.cur].push(op); };
+    B.newPage = function () { B.pages.push([]); B.cur++; B.y = o.top; if (B.onNew) B.onNew(B); };
+    B.noBreak = false;
+    B.room = function (h) { return B.noBreak || B.y + h <= o.H - o.bottom + 0.01; };
+    B.need = function (h) { if (!B.room(h)) B.newPage(); };
+    B.rect = function (x, y, w, h, c) { B.op({ t: "r", x: x, y: y, w: w, h: h, c: c }); };
+    B.line = function (x1, y1, x2, y2, w, c) { B.op({ t: "l", x1: x1, y1: y1, x2: x2, y2: y2, w: w, c: c }); };
+    B.gap = function (h, counted) { B.y += h; if (counted) B.gaps++; };
+    /* draw one line at the cursor (no wrapping). returns width */
+    B.put = function (s, p) {
+      var size = p.size, lh = (p.lh || 1.3) * size, f = p.font || "H", w = tw(f, s, size), x = p.x;
+      if (p.align === "c") x = p.x + ((p.w || 0) - w) / 2; else if (p.align === "r") x = p.x + (p.w || 0) - w;
+      var base = (p.y != null ? p.y : B.y) + (lh - size) / 2 + size * 0.8;
+      B.op({ t: "t", x: x, y: base, s: s, f: f, size: size, c: p.color || "#222222" });
+      if (p.underline) B.line(x, base + 1.6, x + w, base + 1.6, Math.max(.6, size / 14), p.color || "#222222");
+      return w;
+    };
+    /* wrapped paragraph; moves the cursor. p: font,size,color,lh,align,x,w,bullet,indent */
+    B.text = function (s, p) {
+      p = p || {};
+      var size = p.size || 10, f = p.font || "H", lh = (p.lh || 1.35) * size, x = p.x != null ? p.x : B.x0, w = p.w != null ? p.w : B.x1 - x;
+      var ind = p.bullet ? (p.indent || size * 1.1) : (p.indent || 0);
+      var lines = wrap(f, size, clean(s), w - ind);
+      var first = true;
+      for (var i = 0; i < lines.length; i++) {
+        if (!B.room(lh)) { if (p.keep && i === 0) { B.newPage(); } else B.newPage(); }
+        if (p.bullet && first) B.put(p.bullet, { x: x, size: size, font: f, color: p.color, lh: p.lh || 1.35 });
+        B.put(lines[i], { x: x + ind, w: w - ind, align: p.align, size: size, font: f, color: p.color, lh: p.lh || 1.35, underline: p.underline });
+        B.y += lh; first = false;
+      }
+      return lines.length;
+    };
+    /* left text (may wrap) with right-aligned text on the first line */
+    B.pair = function (l, r, p) {
+      p = p || {};
+      var size = p.size || 10, f = p.font || "HB", rf = p.rfont || "H", rs = p.rsize || size, x = p.x != null ? p.x : B.x0, w = p.w != null ? p.w : B.x1 - x;
+      r = clean(r || ""); l = clean(l || "");
+      var rw = r ? tw(rf, r, rs) + 10 : 0;
+      var lines = wrap(f, size, l, w - rw), lh = (p.lh || 1.35) * size;
+      if (!lines.length) lines = [""];
+      if (!B.room(lh * Math.min(lines.length, 2))) B.newPage();
+      for (var i = 0; i < lines.length; i++) {
+        if (!B.room(lh)) B.newPage();
+        B.put(lines[i], { x: x, size: size, font: f, color: p.color, lh: p.lh || 1.35 });
+        if (i === 0 && r) B.put(r, { x: x, w: w, align: "r", size: rs, font: rf, color: p.rcolor || p.color, lh: p.lh || 1.35 });
+        B.y += lh;
+      }
+    };
+    return B;
+  }
+
+  function fillOf(B) { return (B.y - B.o.top) / (B.o.H - B.o.bottom - B.o.top); }
+
+  /* auto-fit: grow small content, shrink large content, then spread leftover space */
+  function fit(build, opt) {
+    opt = opt || {};
+    var min = opt.min || 0.8, max = opt.max || 1.22, target = opt.target || 0.955, maxGx = opt.maxGx == null ? 26 : opt.maxGx;
+    function good(b) { return b.pages.length === 1 && b.ok && fillOf(b) <= target; }
+    var r = build(1, 0), f = 1, i, lo, hi, mid;
+    if (good(r)) {
+      if (fillOf(r) < 0.9 || true) {
+        if (good(build(max, 0))) f = max;
+        else { lo = 1; hi = max; for (i = 0; i < 12; i++) { mid = (lo + hi) / 2; if (good(build(mid, 0))) lo = mid; else hi = mid; } f = lo; }
+      }
+    } else if (!opt.noShrink) {
+      if (good(build(min, 0))) { lo = min; hi = 1; for (i = 0; i < 12; i++) { mid = (lo + hi) / 2; if (good(build(mid, 0))) lo = mid; else hi = mid; } f = lo; }
+    }
+    var b = build(f, 0);
+    if (b.pages.length === 1 && b.ok && b.gaps > 0) {
+      var slack = (b.o.H - b.o.bottom - 4) - b.y;
+      if (slack > 2) {
+        var gx = Math.min(maxGx, slack * 0.92 / b.gaps), b2 = build(f, gx);
+        if (b2.pages.length === 1 && b2.ok && b2.y <= b2.o.H - b2.o.bottom) b = b2;
+      }
+    }
+    b.scale = f;
+    return b;
+  }
+
+  /* ---------- canvas preview ---------- */
+  var FAM = {
+    H: '"Helvetica Neue",Helvetica,Arial,"Liberation Sans",Roboto,sans-serif',
+    T: '"Times New Roman",Times,"Liberation Serif","Noto Serif",serif'
+  };
+  function fontCss(f, size) {
+    var fam = f.charAt(0) === "T" ? FAM.T : FAM.H, b = /B$/.test(f) ? "bold " : "", it = /I$/.test(f) ? "italic " : "";
+    return it + b + size + "px " + fam;
+  }
+  function drawPage(canvas, ops, cssW) {
+    var dpr = Math.min(2.5, window.devicePixelRatio || 1), k = cssW / A4.W;
+    canvas.width = Math.round(cssW * dpr); canvas.height = Math.round(A4.H * k * dpr);
+    canvas.style.width = cssW + "px"; canvas.style.height = Math.round(A4.H * k) + "px";
+    var c = canvas.getContext("2d"), s = k * dpr;
+    c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = "#ffffff"; c.fillRect(0, 0, canvas.width, canvas.height);
+    c.textBaseline = "alphabetic";
+    ops.forEach(function (o) {
+      if (o.t === "r") { c.fillStyle = o.c; c.fillRect(o.x * s, o.y * s, o.w * s, o.h * s); }
+      else if (o.t === "l") { c.strokeStyle = o.c; c.lineWidth = Math.max(1, o.w * s); c.beginPath(); c.moveTo(o.x1 * s, o.y1 * s); c.lineTo(o.x2 * s, o.y2 * s); c.stroke(); }
+      else {
+        c.fillStyle = o.c; c.font = fontCss(o.f, o.size * s);
+        var parts = o.s.split(" "), x = o.x, sp = tw(o.f, " ", o.size);
+        for (var i = 0; i < parts.length; i++) {
+          var pw = tw(o.f, parts[i], o.size);
+          if (parts[i]) {
+            var mw = c.measureText(parts[i]).width, tg = pw * s;
+            if (mw > 0 && Math.abs(mw - tg) / tg > 0.015) { c.save(); c.translate(x * s, o.y * s); c.scale(tg / mw, 1); c.fillText(parts[i], 0, 0); c.restore(); }
+            else c.fillText(parts[i], x * s, o.y * s);
+          }
+          x += pw + sp;
+        }
+      }
+    });
+  }
+
+  /* ---------- PDF ---------- */
+  function hex(c) { c = c.replace("#", ""); if (c.length === 3) c = c.replace(/(.)/g, "$1$1"); return [parseInt(c.substr(0, 2), 16) / 255, parseInt(c.substr(2, 2), 16) / 255, parseInt(c.substr(4, 2), 16) / 255]; }
+  var urls = ["https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js", "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js", "https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"];
+  var libP = null;
+  function loadLib() {
+    if (window.PDFLib) return Promise.resolve();
+    if (libP) return libP;
+    libP = new Promise(function (res, rej) {
+      var i = 0;
+      (function next() {
+        if (i >= urls.length) { libP = null; rej(new Error("Could not load the PDF library. Check your internet and try again.")); return; }
+        var s = document.createElement("script"); s.src = urls[i++]; s.onload = function () { window.PDFLib ? res() : next(); }; s.onerror = next; document.head.appendChild(s);
+      })();
+    });
+    return libP;
+  }
+  function toPdf(pages, meta) {
+    return loadLib().then(function () {
+      var L = window.PDFLib;
+      return L.PDFDocument.create().then(function (doc) {
+        var names = { H: "Helvetica", HB: "HelveticaBold", HI: "HelveticaOblique", T: "TimesRoman", TB: "TimesRomanBold", TI: "TimesRomanItalic" };
+        var fonts = {};
+        return Promise.all(Object.keys(names).map(function (k) { return doc.embedFont(L.StandardFonts[names[k]]).then(function (f) { fonts[k] = f; }); })).then(function () {
+          if (meta) { try { doc.setTitle(meta.title || "Document"); doc.setAuthor(meta.author || ""); doc.setCreator("Invatek"); doc.setProducer("Invatek"); } catch (e) {} }
+          pages.forEach(function (ops) {
+            var pg = doc.addPage([A4.W, A4.H]);
+            ops.forEach(function (o) {
+              var c;
+              if (o.t === "r") { c = hex(o.c); pg.drawRectangle({ x: o.x, y: A4.H - o.y - o.h, width: o.w, height: o.h, color: L.rgb(c[0], c[1], c[2]) }); }
+              else if (o.t === "l") { c = hex(o.c); pg.drawLine({ start: { x: o.x1, y: A4.H - o.y1 }, end: { x: o.x2, y: A4.H - o.y2 }, thickness: o.w, color: L.rgb(c[0], c[1], c[2]) }); }
+              else if (o.s) { c = hex(o.c); pg.drawText(o.s, { x: o.x, y: A4.H - o.y, size: o.size, font: fonts[o.f], color: L.rgb(c[0], c[1], c[2]) }); }
+            });
+          });
+          return doc.save();
+        });
+      });
+    });
+  }
+  function download(bytes, name) {
+    var blob = new Blob([bytes], { type: "application/pdf" }), url = URL.createObjectURL(blob);
+    var a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { a.remove(); URL.revokeObjectURL(url); }, 4000);
+  }
+  function shade(hexc, amt) { var c = hex(hexc).map(function (v) { return Math.max(0, Math.min(255, Math.round(v * 255 + amt))); }); return "#" + c.map(function (v) { return ("0" + v.toString(16)).slice(-2); }).join(""); }
+  function mix(hexc, t) { var c = hex(hexc).map(function (v) { return Math.round((v + (1 - v) * t) * 255); }); return "#" + c.map(function (v) { return ("0" + v.toString(16)).slice(-2); }).join(""); }
+
+  api.clean = clean; api.tw = tw; api.wrap = wrap; api.Builder = Builder; api.fit = fit; api.fillOf = fillOf; api.drawPage = drawPage; api.toPdf = toPdf; api.download = download; api.shade = shade; api.mix = mix;
+  return api;
+})();
+
+</script>
+<script>
+window.HR_LETTER={"type": "exp"};
+/* Invatek letter generators: resignation, joining, offer, experience */
+(function () {
+  "use strict";
+  var D = document, C = HRC, W = C.A4.W, H = C.A4.H;
+  var TYPE = (window.HR_LETTER || {}).type;
+  var root = D.getElementById("hrapp"); if (!root || !TYPE) return;
+  function $(s, r) { return (r || D).querySelector(s); }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  var COLORS = ["#0F6B5C", "#1D4ED8", "#7C3AED", "#BE123C", "#C2410C", "#0E7490", "#374151", "#15803D"];
+  var STYLES = [{ id: "classic", name: "Classic" }, { id: "modern", name: "Modern" }, { id: "minimal", name: "Minimal" }];
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function fd(s) { if (!s) return ""; var p = String(s).split("-"); if (p.length !== 3) return s; return +p[2] + " " + MONTHS[+p[1] - 1] + " " + p[0]; }
+  function addDays(s, n) { var d = new Date(s + "T00:00:00"); if (isNaN(d)) return ""; d.setDate(d.getDate() + (+n || 0)); return iso(d); }
+  var ONES = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"], TENS = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+  function two(n) { return n < 20 ? ONES[n] : TENS[Math.floor(n / 10)] + (n % 10 ? " " + ONES[n % 10] : ""); }
+  function words(n) {
+    n = Math.floor(n); if (!n) return "Zero";
+    var o = [], cr = Math.floor(n / 10000000); n %= 10000000;
+    var lk = Math.floor(n / 100000); n %= 100000; var th = Math.floor(n / 1000); n %= 1000; var hu = Math.floor(n / 100); var rest = n % 100;
+    if (cr) o.push(two(cr) + " Crore"); if (lk) o.push(two(lk) + " Lakh"); if (th) o.push(two(th) + " Thousand"); if (hu) o.push(ONES[hu] + " Hundred"); if (rest) o.push(two(rest));
+    return o.join(" ");
+  }
+  function money(s) { var n = parseFloat(String(s || "").replace(/[^0-9.]/g, "")); if (!n) return String(s || ""); return n.toLocaleString("en-IN") + " (Rupees " + words(n) + " only)"; }
+  function pr(g) { return g === "She" ? { s: "She", p: "her", o: "her" } : g === "They" ? { s: "They", p: "their", o: "them" } : { s: "He", p: "his", o: "him" }; }
+  var today = iso(new Date());
+
+  /* ---------- the four letter types ---------- */
+  var DOCS = "Copy of your offer letter\nTwo passport size photographs\nIdentity proof (Aadhaar or PAN card)\nAddress proof\nEducational certificates and mark sheets\nRelieving and experience letters from previous employers\nBank account details for salary";
+  var T = {
+    resign: {
+      name: "Resignation letter", file: "Resignation-Letter", head: "sender",
+      fields: [
+        ["empName", "Your full name", "text", "Rohan Mehta"], ["empDesig", "Your designation", "text", "Accounts Executive"], ["empDept", "Department (optional)", "text", "Accounts"], ["empId", "Employee ID (optional)", "text", "EMP-1042"],
+        ["company", "Company name", "text", "Sunrise Traders Pvt Ltd"], ["mgrName", "Manager's name", "text", "Mr. Anil Kulkarni"], ["mgrDesig", "Manager's designation", "text", "Head of Finance"],
+        ["date", "Date of this letter", "date"], ["notice", "Notice period (days)", "number", "30"], ["lastDay", "Last working day", "date"],
+        ["reason", "Reason to show", "select", ["better|Better opportunity", "studies|Higher studies", "personal|Personal reasons", "relocate|Moving to another city", "health|Health reasons", "none|Do not mention a reason"]]
+      ],
+      checks: [["thanks", "Add a thank you paragraph", 1], ["handover", "Offer to help with handover", 1]],
+      sender: [["addr", "Your address (optional, one line)", "text", "Flat 12, Green Park, Pune 411001"], ["contact", "Your phone or email (optional)", "text", "+91 98765 43210 | rohan@example.com"]],
+      sample: { empName: "Rohan Mehta", empDesig: "Accounts Executive", empDept: "Accounts", empId: "", company: "Sunrise Traders Pvt Ltd", mgrName: "Mr. Anil Kulkarni", mgrDesig: "Head of Finance", notice: "30", reason: "better", addr: "Flat 12, Green Park, Pune 411001", contact: "+91 98765 43210 | rohan@example.com" }
+    },
+    join: {
+      name: "Joining letter", file: "Joining-Letter", head: "company",
+      fields: [
+        ["candName", "Employee's name", "text", "Rohan Mehta"], ["candAddr", "Employee's address (optional)", "text", "Flat 12, Green Park, Pune"], ["desig", "Designation", "text", "Accounts Executive"], ["dept", "Department (optional)", "text", "Accounts"],
+        ["joinDate", "Date of joining", "date"], ["time", "Reporting time", "text", "10:00 AM"], ["location", "Work location", "text", "Head Office, Baner, Pune"], ["reportsTo", "Reporting to", "text", "Mr. Anil Kulkarni, Head of Finance"],
+        ["ctc", "Annual CTC in rupees (optional)", "text", "420000"], ["probation", "Probation in months (optional)", "number", "3"], ["date", "Date of this letter", "date"]
+      ],
+      docs: true, accept: "I accept the above terms and will join on the date mentioned.",
+      sample: { candName: "Rohan Mehta", candAddr: "Flat 12, Green Park, Pune", desig: "Accounts Executive", dept: "Accounts", time: "10:00 AM", location: "Head Office, Baner, Pune", reportsTo: "Mr. Anil Kulkarni, Head of Finance", ctc: "420000", probation: "3", company: "Sunrise Traders Pvt Ltd", caddr: "Plot 18, Baner Road, Pune 411045", cphone: "hr@sunrisetraders.example | +91 20 5555 0100", signName: "Neha Kapoor", signDesig: "HR Manager" }
+    },
+    offer: {
+      name: "Offer letter", file: "Offer-Letter", head: "company",
+      fields: [
+        ["candName", "Candidate's name", "text", "Rohan Mehta"], ["candAddr", "Candidate's address (optional)", "text", "Flat 12, Green Park, Pune"], ["desig", "Designation offered", "text", "Accounts Executive"], ["dept", "Department (optional)", "text", "Accounts"],
+        ["location", "Work location", "text", "Head Office, Baner, Pune"], ["reportsTo", "Reporting to (optional)", "text", "Head of Finance"], ["ctc", "Annual CTC in rupees", "text", "420000"], ["probation", "Probation in months", "number", "3"],
+        ["notice", "Notice period in days (optional)", "number", "30"], ["hours", "Working hours (optional)", "text", "9:30 AM to 6:30 PM, Monday to Saturday"], ["joinDate", "Date of joining", "date"], ["validTill", "Offer valid till", "date"], ["date", "Date of this letter", "date"]
+      ],
+      accept: "I have read and accept the terms of this offer.",
+      sample: { candName: "Rohan Mehta", candAddr: "Flat 12, Green Park, Pune", desig: "Accounts Executive", dept: "Accounts", location: "Head Office, Baner, Pune", reportsTo: "Head of Finance", ctc: "420000", probation: "3", notice: "30", hours: "9:30 AM to 6:30 PM, Monday to Saturday", company: "Sunrise Traders Pvt Ltd", caddr: "Plot 18, Baner Road, Pune 411045", cphone: "hr@sunrisetraders.example | +91 20 5555 0100", signName: "Neha Kapoor", signDesig: "HR Manager" }
+    },
+    exp: {
+      name: "Experience letter", file: "Experience-Letter", head: "company",
+      fields: [
+        ["empName", "Employee's name", "text", "Rohan Mehta"], ["gender", "He / She / They", "select", ["He|He", "She|She", "They|They"]], ["empId", "Employee ID (optional)", "text", "EMP-1042"], ["desig", "Designation held", "text", "Accounts Executive"],
+        ["dept", "Department (optional)", "text", "Accounts"], ["from", "Date of joining", "date"], ["to", "Last working day", "date"], ["duties", "Main work done (optional, short)", "textarea", "daily accounting entries, GST working and bank reconciliation"],
+        ["conduct", "Conduct and performance", "select", ["good|Good", "verygood|Very good", "excellent|Excellent"]], ["leaving", "How the service ended", "select", ["resigned|Resigned on own request", "contract|Contract period completed", "none|Do not mention"]], ["date", "Date of this letter", "date"]
+      ],
+      seal: true,
+      sample: { empName: "Rohan Mehta", gender: "He", empId: "EMP-1042", desig: "Accounts Executive", dept: "Accounts", duties: "daily accounting entries, GST working and bank reconciliation", conduct: "good", leaving: "resigned", company: "Sunrise Traders Pvt Ltd", caddr: "Plot 18, Baner Road, Pune 411045", cphone: "hr@sunrisetraders.example | +91 20 5555 0100", signName: "Neha Kapoor", signDesig: "HR Manager" }
+    }
+  };
+  var cfg = T[TYPE];
+
+  function paragraphs(v) {
+    var P = [], dep = v.dept ? " in the " + v.dept + " department" : "";
+    if (TYPE === "resign") {
+      var who = (v.empDesig || "my current role");
+      P.push("I am writing to formally resign from my position as " + who + (v.dept ? " in the " + v.dept + " department" : "") + " at " + (v.company || "the company") + (v.empId ? " (Employee ID " + v.empId + ")" : "") + ". This letter is given in line with my notice period of " + (v.notice || "30") + " days, and my last working day will be " + (fd(v.lastDay) || "[last working day]") + ".");
+      var rs = { better: "I have accepted an opportunity that fits the direction I want my career to take.", studies: "I have decided to go back to full time studies, which will not leave me enough time to continue in this role.", personal: "I am leaving for personal reasons that make it difficult for me to continue.", relocate: "I am moving to another city with my family, so I will not be able to continue working from this location.", health: "I need to focus on my health for now and cannot give this role the time it deserves." }[v.reason];
+      if (rs) P[0] += " " + rs;
+      if (v.thanks) P.push("I am grateful for the guidance and the chances to learn that I have received here. Working with the team has taught me a great deal, and I will carry that with me.");
+      if (v.handover) P.push("Until my last day I will complete my pending work and help hand over my responsibilities in an orderly way. I am happy to train my replacement or write down the status of ongoing tasks if that would help.");
+      P.push("Please let me know the steps for returning company property and completing the exit formalities. I would also be thankful if you could arrange my full and final settlement and issue my relieving letter and experience letter after my last working day.");
+      P.push("Thank you for your support and understanding.");
+    } else if (TYPE === "join") {
+      P.push("Further to our discussions, we are pleased to confirm your appointment as " + (v.desig || "[designation]") + dep + " at " + (v.company || "our company") + ". Congratulations, and welcome to the team.");
+      P.push("You are requested to report for duty on " + (fd(v.joinDate) || "[joining date]") + " at " + (v.time || "10:00 AM") + " at " + (v.location || "[work location]") + ". On arrival, please meet " + (v.reportsTo || "the HR desk") + ", who will take you through the joining formalities and introduce you to the team.");
+      var t = [];
+      if (v.ctc) t.push("Your annual cost to company (CTC) will be Rs. " + money(v.ctc) + ", as discussed in your offer.");
+      if (v.probation) t.push("You will be on probation for " + v.probation + " months from the date of joining. Confirmation after that depends on your performance and conduct.");
+      if (t.length) P.push(t.join(" "));
+      P.push("Please bring the following documents, the originals and one set of photocopies, on the day of joining:");
+      P.push("@docs");
+      P.push("Please sign the duplicate copy of this letter as a token of acceptance and bring it with you. If you are unable to join on the date mentioned, kindly let us know at the earliest.");
+      P.push("We look forward to a long and happy association with you.");
+    } else if (TYPE === "offer") {
+      P.push("We are pleased to offer you the position of " + (v.desig || "[designation]") + dep + " at " + (v.company || "our company") + ", based at " + (v.location || "[work location]") + ". We enjoyed meeting you and believe your skills will be a good addition to our team.");
+      P.push("Your date of joining will be " + (fd(v.joinDate) || "[joining date]") + ". Your annual cost to company (CTC) will be Rs. " + (money(v.ctc) || "[amount]") + ". The detailed salary breakup, with fixed pay, benefits and deductions, will be shared with you separately.");
+      var q = [];
+      if (v.probation) q.push("You will be on probation for " + v.probation + " months from the date of joining. At the end of this period your confirmation will depend on your performance and conduct.");
+      if (v.notice) q.push("After confirmation, either side may end the employment by giving " + v.notice + " days' written notice, or as stated in the company policy.");
+      if (q.length) P.push(q.join(" "));
+      var w = [];
+      if (v.reportsTo) w.push("You will report to " + v.reportsTo + ".");
+      if (v.hours) w.push("Normal working hours are " + v.hours + ".");
+      if (w.length) P.push(w.join(" "));
+      P.push("This offer is valid until " + (fd(v.validTill) || "[last date]") + ". Please sign and return a copy of this letter to confirm your acceptance. The offer is subject to satisfactory verification of your documents and references.");
+      P.push("We look forward to welcoming you.");
+    } else {
+      var g = pr(v.gender);
+      P.push("This is to certify that " + (v.empName || "[employee name]") + (v.empId ? " (Employee ID " + v.empId + ")" : "") + " worked with " + (v.company || "our company") + " as " + (v.desig || "[designation]") + dep + " from " + (fd(v.from) || "[joining date]") + " to " + (fd(v.to) || "[last working day]") + ".");
+      if (v.duties && v.duties.trim()) P.push("During this period, " + g.p + " work included " + v.duties.trim().replace(/[.\s]+$/, "") + ".");
+      var cn = { good: "were good", verygood: "were very good", excellent: "were excellent" }[v.conduct] || "were good";
+      P.push(g.p.charAt(0).toUpperCase() + g.p.slice(1) + " conduct and performance " + cn + " throughout the service.");
+      if (v.leaving === "resigned") P.push(g.s + " left the organisation on " + g.p + " own request after completing the notice period.");
+      if (v.leaving === "contract") P.push(g.p.charAt(0).toUpperCase() + g.p.slice(1) + " service ended on completion of the contract period.");
+      P.push("We wish " + g.o + " all the best for the future. This letter is issued on " + g.p + " request for whatever purpose it may serve.");
+    }
+    return P;
+  }
+  function subject(v) {
+    return { resign: "Resignation from the post of " + (v.empDesig || "[designation]"), join: "Joining letter for the post of " + (v.desig || "[designation]"), offer: "Offer of employment: " + (v.desig || "[designation]"), exp: "Experience certificate" }[TYPE];
+  }
+
+  /* ---------- state ---------- */
+  var KEY = "inv-letter-" + TYPE;
+  function fresh() {
+    var v = JSON.parse(JSON.stringify(cfg.sample)); v.date = today;
+    if (TYPE === "resign") { v.thanks = true; v.handover = true; v.lastDay = addDays(today, 30); v.empName = ""; v.empDesig = ""; v.empDept = ""; v.empId = ""; v.company = ""; v.mgrName = ""; v.mgrDesig = ""; v.addr = ""; v.contact = ""; }
+    if (TYPE === "join") { v.joinDate = addDays(today, 7); }
+    if (TYPE === "offer") { v.joinDate = addDays(today, 30); v.validTill = addDays(today, 7); }
+    if (TYPE === "exp") { v.from = ""; v.to = today; }
+    if (TYPE !== "resign") { v.company = ""; v.caddr = ""; v.cphone = ""; v.signName = ""; v.signDesig = ""; }
+    ["candName", "candAddr", "desig", "dept", "location", "reportsTo", "ctc", "empName", "empId", "duties", "hours"].forEach(function (k) { if (v[k] !== undefined && TYPE !== "resign") v[k] = ""; });
+    if (TYPE === "offer") { v.hours = ""; v.probation = "3"; v.notice = "30"; }
+    if (TYPE === "join") { v.time = "10:00 AM"; v.probation = ""; v.docs = DOCS; }
+    if (TYPE === "exp") { v.gender = "He"; v.conduct = "good"; v.leaving = "resigned"; }
+    if (TYPE === "resign") { v.notice = "30"; v.reason = "better"; }
+    return v;
+  }
+  var S = { v: fresh(), style: "classic", acc: COLORS[1], body: "", manual: false, lastManual: false };
+  try { var sv = JSON.parse(lsGet(KEY) || "null"); if (sv && sv.v) S = sv; } catch (e) {}
+  function emptyForm(v) { var any = false; Object.keys(v).forEach(function (k) { if (["date", "notice", "reason", "thanks", "handover", "gender", "conduct", "leaving", "time", "probation", "docs", "joinDate", "validTill", "to", "lastDay"].indexOf(k) < 0 && String(v[k] || "").trim()) any = true; }); return !any; }
+  function sampleVals() { var v = JSON.parse(JSON.stringify(cfg.sample)); v.date = today; if (TYPE === "resign") { v.thanks = true; v.handover = true; v.lastDay = addDays(today, 30); } if (TYPE === "join") { v.joinDate = addDays(today, 7); v.docs = DOCS; } if (TYPE === "offer") { v.joinDate = addDays(today, 30); v.validTill = addDays(today, 7); } if (TYPE === "exp") { v.from = "2024-01-08"; v.to = "2026-10-31"; } return v; }
+
+  function genBody(v) { return paragraphs(v).filter(function (p) { return p !== "@docs"; }).join("\n\n"); }
+  function currentBody(v) { return S.manual ? S.body : genBody(v); }
+
+  /* ---------- layout ---------- */
+  function build(v, bodyText, style, acc, f, gx) {
+    var serif = style === "classic", fR = serif ? "T" : "H", fB = serif ? "TB" : "HB", fI = serif ? "TI" : "HI";
+    var B = C.Builder({ W: W, H: H, top: 46, bottom: 46, left: 58, right: 58 });
+    var body = 11 * f, gray = "#555555", dark = "#1b1b1b";
+    var x = B.x0, w = B.x1 - B.x0;
+    var org, line2;
+    if (cfg.head === "sender") { org = C.clean(v.empName || "").trim(); line2 = [v.addr, v.contact].filter(function (s) { return String(s || "").trim(); }).map(C.clean).join("   |   "); }
+    else { org = C.clean(v.company || "").trim(); line2 = [v.caddr, v.cphone].filter(function (s) { return String(s || "").trim(); }).map(C.clean).join("   |   "); }
+    if (style === "modern") {
+      var l2 = line2 ? C.wrap("H", 9.2 * f, line2, w) : [];
+      var bh = 20 * f + (org ? 20 * f * 1.2 : 0) + (l2.length ? 5 * f + l2.length * 9.2 * f * 1.4 : 0) + 16 * f;
+      B.rect(0, 0, W, bh, acc); B.y = 20 * f;
+      if (org) B.text(org, { font: "HB", size: 20 * f, color: "#ffffff", lh: 1.2 });
+      if (l2.length) { B.gap(5 * f); l2.forEach(function (s) { B.text(s, { font: "H", size: 9.2 * f, color: "#ffffff", lh: 1.4 }); }); }
+      B.y = bh + 20 * f;
+    } else if (style === "classic") {
+      if (org) B.text(org, { font: "TB", size: 21 * f, color: acc, align: "c", lh: 1.2 });
+      if (line2) B.text(line2, { font: "T", size: 9.6 * f, color: gray, align: "c", lh: 1.5 });
+      B.gap(4 * f); B.line(x, B.y, x + w, B.y, 1.4, acc); B.gap(1.6); B.line(x, B.y, x + w, B.y, 0.5, acc); B.gap(16 * f);
+    } else {
+      if (org) B.text(org, { font: "HB", size: 18 * f, color: "#111111", lh: 1.2 });
+      if (line2) B.text(line2, { font: "H", size: 9.2 * f, color: gray, lh: 1.5 });
+      B.gap(5 * f); B.line(x, B.y, x + w, B.y, 0.7, "#cfcfcf"); B.gap(16 * f);
+    }
+    var sg = 10 * f + gx;
+    if (TYPE === "exp") {
+      B.text("EXPERIENCE CERTIFICATE", { font: fB, size: 14 * f, color: acc, align: "c", x: x, w: w, lh: 1.3, underline: true });
+      B.gap(4 * f); B.text("Date: " + (fd(v.date) || ""), { font: fR, size: body, color: dark, align: "r", x: x, w: w, lh: 1.4 }); B.gap(sg, true);
+      B.text("To whom it may concern", { font: fB, size: body, color: dark, lh: 1.5 }); B.gap(sg * 0.7, true);
+    } else {
+      B.pair("Date: " + (fd(v.date) || ""), "", { font: fR, size: body, color: dark, lh: 1.4 }); B.gap(sg, true);
+      var to = [];
+      if (TYPE === "resign") to = ["To,", v.mgrName, v.mgrDesig, v.company];
+      else to = ["To,", v.candName, v.candAddr];
+      to.forEach(function (s, i) { if (String(s || "").trim()) B.text(s, { font: i === 1 ? fB : fR, size: body, color: dark, lh: 1.4 }); });
+      B.gap(sg, true);
+      B.text("Subject: " + subject(v), { font: fB, size: body, color: dark, lh: 1.45 }); B.gap(sg * 0.8, true);
+      var nm = TYPE === "resign" ? (String(v.mgrName || "").replace(/^(mr|mrs|ms|dr)\.?\s+/i, "").split(" ")[0]) : (String(v.candName || "").split(" ")[0]);
+      var pre = TYPE === "resign" ? (/^(mr|mrs|ms|dr)/i.test(String(v.mgrName || "")) ? String(v.mgrName).split(/\s+/)[0] + " " + String(v.mgrName).split(/\s+/).slice(-1)[0] : (nm || "Sir or Madam")) : (nm || "Sir or Madam");
+      B.text("Dear " + pre + ",", { font: fR, size: body, color: dark, lh: 1.45 }); B.gap(sg * 0.6, true);
+    }
+    var ps = String(bodyText || "").split(/\n\s*\n/).map(function (p) { return p.replace(/\n/g, " ").trim(); }).filter(Boolean);
+    var docs = String(v.docs || "").split("\n").filter(function (s) { return s.trim(); });
+    ps.forEach(function (p, i) {
+      B.text(p, { font: fR, size: body, color: dark, lh: 1.55 });
+      if (TYPE === "join" && /documents, the originals/.test(p) || (TYPE === "join" && /following documents/.test(p))) docs.forEach(function (d) { B.text(d.replace(/^[-*•]\s*/, ""), { font: fR, size: body, color: dark, x: x + 8 * f, w: w - 8 * f, bullet: "•", indent: 11 * f, lh: 1.5 }); });
+      B.gap(i < ps.length - 1 ? sg : sg * 0.6, true);
+    });
+    /* closing and signature */
+    B.need(110 * f);
+    B.gap(4 * f);
+    B.text(TYPE === "exp" ? "Yours faithfully," : "Yours sincerely,", { font: fR, size: body, color: dark, lh: 1.5 });
+    var sigY = B.y;
+    B.gap(36 * f + gx * 0.6, true);
+    var sn = TYPE === "resign" ? v.empName : v.signName, sd = TYPE === "resign" ? [v.empDesig, v.empId ? "Employee ID " + v.empId : ""].filter(function (s) { return String(s || "").trim(); }).join(", ") : [v.signDesig, v.company].filter(function (s) { return String(s || "").trim(); }).join(", ");
+    B.line(x, B.y, x + 150 * f, B.y, 0.7, "#555555"); B.gap(3 * f);
+    if (String(sn || "").trim()) B.text(sn, { font: fB, size: body, color: dark, lh: 1.4 });
+    if (sd) B.text(sd, { font: fR, size: body - 0.5 * f, color: gray, lh: 1.4 });
+    if (cfg.seal) {
+      var bw = 96 * f, bx = x + w - bw, by = sigY + 4 * f, bhh = 56 * f;
+      B.line(bx, by, bx + bw, by, 0.7, "#9a9a9a"); B.line(bx, by + bhh, bx + bw, by + bhh, 0.7, "#9a9a9a"); B.line(bx, by, bx, by + bhh, 0.7, "#9a9a9a"); B.line(bx + bw, by, bx + bw, by + bhh, 0.7, "#9a9a9a");
+      B.put("Company seal", { x: bx, w: bw, align: "c", y: by + bhh / 2 - 6 * f, size: 8.5 * f, font: fI, color: "#9a9a9a", lh: 1.3 });
+    }
+    if (cfg.accept) {
+      B.gap(16 * f + gx, true); B.need(90 * f);
+      B.line(x, B.y, x + w, B.y, 0.5, "#bdbdbd"); B.gap(8 * f);
+      B.text("Acceptance", { font: fB, size: body, color: dark, lh: 1.4 });
+      B.text(cfg.accept, { font: fR, size: body - 0.5 * f, color: dark, lh: 1.5 });
+      B.gap(22 * f);
+      B.line(x, B.y, x + 150 * f, B.y, 0.6, "#555555"); B.line(x + w - 110 * f, B.y, x + w, B.y, 0.6, "#555555"); B.gap(2 * f);
+      B.put("Signature of " + (v.candName || "the candidate"), { x: x, size: 8.8 * f, font: fR, color: gray, lh: 1.3 });
+      B.put("Date", { x: x + w - 110 * f, size: 8.8 * f, font: fR, color: gray, lh: 1.3 }); B.gap(12 * f);
+    }
+    return B;
+  }
+  function layout(v, bodyText, style, acc) { return C.fit(function (f, gx) { return build(v, bodyText, style, acc, f, gx); }, { max: 1.22, maxGx: 28, min: 0.78 }); }
+
+  /* ---------- UI ---------- */
+  var cur, timer = 0, toastT = 0;
+  function toast(msg) { var t = $("#hrToast"); if (!t) return; t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 2400); }
+  function persist() { lsSet(KEY, JSON.stringify(S)); }
+  function field(f) {
+    var k = f[0], l = f[1], t = f[2], v = S.v[k] == null ? "" : S.v[k];
+    if (t === "select") return '<label class="hr-f"><span>' + l + '</span><select data-p="' + k + '">' + f[3].map(function (o) { var p = o.split("|"); return '<option value="' + p[0] + '"' + (String(v) === p[0] ? " selected" : "") + ">" + p[1] + "</option>"; }).join("") + "</select></label>";
+    if (t === "textarea") return '<label class="hr-f"><span>' + l + '</span><textarea data-p="' + k + '" rows="2" placeholder="' + esc(f[3] || "") + '">' + esc(v) + "</textarea></label>";
+    return '<label class="hr-f"><span>' + l + '</span><input type="' + (t === "number" ? "number" : t === "date" ? "date" : "text") + '"' + (t === "number" ? ' inputmode="numeric" min="0"' : "") + ' data-p="' + k + '" value="' + esc(v) + '" placeholder="' + esc(f[3] || "") + '" autocomplete="off"></label>';
+  }
+  function formHtml() {
+    var h = "";
+    h += '<details class="hr-s" open><summary>1. Letter style</summary><div class="hr-body"><div class="hr-tpl" id="hrTpls">' + STYLES.map(function (t) { return '<button type="button" class="hr-t' + (S.style === t.id ? " on" : "") + '" data-tpl="' + t.id + '"><canvas width="84" height="119" data-tc="' + t.id + '"></canvas><span>' + t.name + "</span></button>"; }).join("") +
+      '</div><div class="hr-col" id="hrCols">' + COLORS.map(function (c) { return '<button type="button" class="hr-c' + (S.acc === c ? " on" : "") + '" data-col="' + c + '" style="background:' + c + '" aria-label="Colour ' + c + '"></button>'; }).join("") + '<label class="hr-cp" title="Pick any colour"><input type="color" id="hrCustom" value="' + S.acc + '" aria-label="Custom colour"></label></div></div></details>';
+    if (TYPE === "exp") h += '<p class="hr-notice warn">Only the employer can issue an experience letter, for work that was really done. Companies and background checks verify these letters, and a false one can cause serious trouble. Use this tool only to write a genuine letter faster, then have it signed and stamped.</p>';
+    if (TYPE === "offer" || TYPE === "join") h += '<p class="hr-notice">This tool is for employers and HR teams to draft a letter quickly. Check the terms with your company policy, and sign and stamp the final copy before sending.</p>';
+    var n = 2;
+    if (cfg.head === "company") {
+      h += '<details class="hr-s" open><summary>' + (n++) + '. Company details</summary><div class="hr-body hr-g2">' + field(["company", "Company name", "text", "Sunrise Traders Pvt Ltd"]) + field(["caddr", "Address (one line)", "text", "Plot 18, Baner Road, Pune 411045"]) + field(["cphone", "Phone or email (optional)", "text", "hr@company.com | +91 20 5555 0100"]) + "</div></details>";
+    }
+    h += '<details class="hr-s" open><summary>' + (n++) + ". " + (TYPE === "resign" ? "Your details" : "Letter details") + '</summary><div class="hr-body hr-g2">' + cfg.fields.map(field).join("") +
+      (cfg.sender ? cfg.sender.map(field).join("") : "") + "</div>" +
+      (cfg.checks ? '<div class="hr-body">' + cfg.checks.map(function (c) { return '<label class="hr-chk"><input type="checkbox" data-c="' + c[0] + '"' + (S.v[c[0]] ? " checked" : "") + "> " + c[1] + "</label>"; }).join("") + "</div>" : "") +
+      (cfg.docs ? '<div class="hr-body">' + field(["docs", "Documents to bring (one per line)", "textarea", ""]).replace('rows="2"', 'rows="6"') + "</div>" : "") + "</details>";
+    h += '<details class="hr-s" open><summary>' + (n++) + '. Letter text</summary><div class="hr-body"><p class="hr-hint">The text is written from your details. You can edit it freely.</p><textarea id="hrBody" rows="12" class="hr-bodybox" style="width:100%;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;color:var(--fg)"></textarea><div class="hr-row"><button type="button" class="btn ghost sm" id="hrReset">Write the text again from my details</button></div></div></details>';
+    if (TYPE !== "resign") h += '<details class="hr-s" open><summary>' + (n++) + '. Signature</summary><div class="hr-body hr-g2">' + field(["signName", "Name of the signer", "text", "Neha Kapoor"]) + field(["signDesig", "Designation of the signer", "text", "HR Manager"]) + "</div></details>";
+    h += '<div class="hr-row"><button type="button" class="btn ghost sm" id="hrSample">Fill with a sample</button><button type="button" class="btn ghost sm" id="hrClear">Clear everything</button></div>';
+    return h;
+  }
+  function drawThumbs() {
+    STYLES.forEach(function (t) { var cv = $('[data-tc="' + t.id + '"]'); if (!cv) return; var sv = sampleVals(); var r = layout(sv, genBody(sv), t.id, S.acc); C.drawPage(cv, r.pages[0], 84); });
+  }
+  function active() { var sample = emptyForm(S.v); var v = sample ? sampleVals() : S.v; return { v: v, sample: sample, body: sample ? genBody(v) : currentBody(v) }; }
+  function drawPreview() {
+    var a = active(); C.bad = false;
+    var r = layout(a.v, a.body, S.style, S.acc); cur = r;
+    var box = $("#hrPages"); box.innerHTML = ""; var wpx = Math.max(240, Math.min(box.clientWidth || 340, 520));
+    r.pages.forEach(function (ops, i) { var cv = D.createElement("canvas"); cv.className = "hr-pg"; cv.setAttribute("aria-label", "Letter page " + (i + 1)); box.appendChild(cv); C.drawPage(cv, ops, wpx); });
+    $("#hrNote").textContent = a.sample ? "This is a sample. Fill in the details and your own letter will appear here." : (r.pages.length > 1 ? "The letter runs to " + r.pages.length + " pages. Shorten the text to fit one page." : "Fits on one page.");
+    $("#hrBad").hidden = !C.bad;
+  }
+  function syncBody() { var bx = $("#hrBody"); if (bx && !S.manual) bx.value = genBody(S.v); }
+  function schedule() { cancelAnimationFrame(timer); timer = requestAnimationFrame(function () { syncBody(); drawPreview(); persist(); }); }
+  function rebuildForm() { $("#hrForm").innerHTML = formHtml(); var bx = $("#hrBody"); bx.value = S.manual ? S.body : genBody(S.v); drawThumbs(); }
+  function fileName() { var n = TYPE === "resign" ? S.v.empName : (TYPE === "exp" ? S.v.empName : S.v.candName); return ((n || "My").trim().replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") || "My") + "-" + cfg.file + ".pdf"; }
+  function download() {
+    var btn = $("#hrDl"), old = btn.textContent; btn.disabled = true; btn.textContent = "Making PDF..."; var a = active(); C.bad = false;
+    var r = layout(a.v, a.body, S.style, S.acc);
+    C.toPdf(r.pages, { title: cfg.name, author: a.v.company || a.v.empName || "" }).then(function (bytes) { C.download(bytes, fileName()); toast("PDF saved to your downloads"); })
+      .catch(function (e) { toast(e && e.message ? e.message : "Could not make the PDF"); }).then(function () { btn.disabled = false; btn.textContent = old; });
+  }
+  function openFull() {
+    var m = D.createElement("div"); m.className = "hr-full"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", "Full page preview");
+    m.innerHTML = '<div class="hr-fbar"><b>Full page preview</b><span><button type="button" class="btn sm" id="hrFdl">Download PDF</button><button type="button" class="btn ghost sm" id="hrFx">Close</button></span></div><div class="hr-fbody" id="hrFbody"></div>';
+    D.body.appendChild(m); D.body.style.overflow = "hidden";
+    function paint() { var body = $("#hrFbody"); body.innerHTML = ""; var wpx = Math.min(820, Math.max(260, innerWidth - 28)); var a = active(); var r = layout(a.v, a.body, S.style, S.acc); r.pages.forEach(function (ops) { var cv = D.createElement("canvas"); cv.className = "hr-fpg"; body.appendChild(cv); C.drawPage(cv, ops, wpx); }); }
+    paint();
+    function close() { m.remove(); D.body.style.overflow = ""; removeEventListener("resize", paint); D.removeEventListener("keydown", esck); }
+    function esck(e) { if (e.key === "Escape") close(); }
+    addEventListener("resize", paint); D.addEventListener("keydown", esck);
+    $("#hrFx").addEventListener("click", close); $("#hrFdl").addEventListener("click", download);
+  }
+
+  root.innerHTML = '<div class="hr-seg" id="hrSeg"><button type="button" class="on" data-v="edit">Edit</button><button type="button" data-v="prev">Preview</button></div>' +
+    '<div class="hr-grid" data-v="edit"><div class="hr-form" id="hrForm"></div><div class="hr-prev"><div class="hr-sticky"><div class="hr-pages" id="hrPages"></div><p class="hr-note" id="hrNote"></p><p class="hr-note warn" id="hrBad" hidden>Some letters (for example Hindi) cannot go into the PDF. They show as ?. Please type in English letters.</p>' +
+    '<div class="hr-act"><button type="button" class="btn ghost" id="hrFs">Full page view</button><button type="button" class="btn ghost" id="hrSave">Save</button><button type="button" class="btn" id="hrDl">Download PDF</button></div></div></div></div><div class="hr-toast" id="hrToast" hidden role="status"></div>';
+  rebuildForm();
+
+  root.addEventListener("input", function (e) {
+    var t = e.target;
+    if (t.id === "hrCustom") { S.acc = t.value; [].forEach.call(root.querySelectorAll(".hr-c"), function (b) { b.classList.remove("on"); }); drawThumbs(); schedule(); return; }
+    if (t.id === "hrBody") { S.manual = true; S.body = t.value; drawPreview(); persist(); return; }
+    if (t.dataset && t.dataset.p) {
+      var k = t.dataset.p; S.v[k] = t.value;
+      if (TYPE === "resign" && (k === "date" || k === "notice") && !S.lastManual) { S.v.lastDay = addDays(S.v.date, S.v.notice); var ld = $('[data-p="lastDay"]'); if (ld) ld.value = S.v.lastDay; }
+      if (k === "lastDay") S.lastManual = true;
+      schedule();
+    }
+    if (t.dataset && t.dataset.c) { S.v[t.dataset.c] = t.checked; schedule(); }
+  });
+  root.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return; var ds = b.dataset;
+    if (ds.v) { $(".hr-grid").dataset.v = ds.v; [].forEach.call($("#hrSeg").children, function (x) { x.classList.toggle("on", x === b); }); if (ds.v === "prev") drawPreview(); return; }
+    if (ds.tpl) { S.style = ds.tpl; [].forEach.call(root.querySelectorAll(".hr-t"), function (x) { x.classList.toggle("on", x === b); }); schedule(); return; }
+    if (ds.col) { S.acc = ds.col; [].forEach.call(root.querySelectorAll(".hr-c"), function (x) { x.classList.toggle("on", x === b); }); var cu = $("#hrCustom"); if (cu) cu.value = ds.col; drawThumbs(); schedule(); return; }
+    if (b.id === "hrReset") { S.manual = false; syncBody(); schedule(); toast("Text written again from your details"); return; }
+    if (b.id === "hrSample") { S.v = sampleVals(); S.manual = false; S.lastManual = false; rebuildForm(); schedule(); toast("Sample filled in. Change it to your details."); return; }
+    if (b.id === "hrClear") { if (confirm("Clear everything you typed?")) { S.v = fresh(); S.manual = false; S.lastManual = false; rebuildForm(); schedule(); } return; }
+    if (b.id === "hrFs") { openFull(); return; }
+    if (b.id === "hrSave") { persist(); toast("Saved on this device. It will be here when you come back."); return; }
+    if (b.id === "hrDl") { download(); return; }
+  });
+  addEventListener("resize", function () { clearTimeout(root._rt); root._rt = setTimeout(drawPreview, 150); });
+  drawPreview();
+})();
+
+</script>
+<script data-v="13">
+/* Invatek shared script: install button on every page, and drag-to-reorder for tabs. */
+(function () {
+  "use strict";
+  var D = document, W = window;
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+  var css = D.createElement("style");
+  css.textContent =
+    ".ivm{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;padding:0}" +
+    "@media(min-width:600px){.ivm{align-items:center;padding:20px}}" +
+    ".ivc{background:var(--surface);color:var(--fg);width:100%;max-width:460px;border-radius:20px 20px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;max-height:88vh;overflow:auto;box-shadow:0 -8px 40px rgba(0,0,0,.25)}" +
+    "@media(min-width:600px){.ivc{border-radius:20px}}" +
+    ".ivc h2{margin:0;font-family:var(--font-display);font-size:22px;letter-spacing:-.02em}" +
+    ".ivc ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}" +
+    ".ivc p{margin:0;color:var(--muted);font-size:14px}" +
+    ".ivc .row{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}" +
+    ".dragtip{margin:-6px 0 0;font-size:13px;color:var(--muted)}" +
+    ".dragtip button{background:none;border:none;padding:0 2px;color:var(--accent);font-weight:700;text-decoration:underline;font-size:13px}" +
+    ".sortable>*{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}" +
+    ".sortable .ph{opacity:.35;outline:2px dashed var(--accent);outline-offset:-2px}" +
+    ".dragghost{position:fixed;z-index:400;pointer-events:none;margin:0!important;opacity:.96;transform:scale(1.06);box-shadow:0 10px 28px rgba(0,0,0,.28);border-radius:14px}" +
+    "#installBtn{white-space:nowrap}@media(max-width:480px){#installBtn{padding:7px 10px;font-size:13px}}";
+  D.head.appendChild(css);
+
+  /* ---------- install the app ---------- */
+  var btn = D.getElementById("installBtn"), evt = null;
+  function installed() {
+    return (W.matchMedia && matchMedia("(display-mode: standalone)").matches) || W.navigator.standalone === true;
+  }
+  function closeModal() { var m = D.getElementById("ivm"); if (m) { m.remove(); D.body.style.overflow = ""; } }
+  function help() {
+    var ua = navigator.userAgent || "", steps, note = "";
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var inApp = /FBAN|FBAV|Instagram|Line\/|Snapchat|Twitter|; wv\)/.test(ua);
+    if (ios) {
+      if (/CriOS|FxiOS|EdgiOS/.test(ua)) steps = ["Open invatek.in in <b>Safari</b>.", "Tap the <b>Share</b> button (a square with an arrow).", "Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>."];
+      else steps = ["Tap the <b>Share</b> button at the bottom (a square with an arrow).", "Scroll down and tap <b>Add to Home Screen</b>.", "Tap <b>Add</b>. Invatek now opens like an app."];
+    } else if (inApp) {
+      steps = ["This page is open inside another app, which cannot install websites.", "Tap the menu (three dots) and choose <b>Open in Chrome</b> or <b>Open in browser</b>.", "In Chrome, tap this Install button again."];
+    } else if (/Android/.test(ua)) {
+      steps = ["Tap the menu (<b>three dots</b>) at the top right of Chrome.", "Tap <b>Install app</b> or <b>Add to Home screen</b>.", "Tap <b>Install</b>. The icon appears with your other apps."];
+      note = "If you do not see the option, close this tab, open invatek.in again and use the site for a few seconds first.";
+    } else if (/Edg\//.test(ua)) {
+      steps = ["Click the <b>three dots</b> menu at the top right of Edge.", "Choose <b>Apps</b>, then <b>Install this site as an app</b>.", "Click <b>Install</b>."];
+    } else if (/Chrome\//.test(ua)) {
+      steps = ["Look at the right end of the address bar for the <b>install icon</b> (a small screen with a down arrow). Click it.", "Or open the <b>three dots</b> menu and choose <b>Install Invatek</b> (under Cast, save and share).", "Click <b>Install</b>."];
+    } else {
+      steps = ["This browser cannot install web apps.", "Open invatek.in in <b>Chrome</b> or <b>Edge</b>, then use this button again."];
+    }
+    closeModal();
+    var m = D.createElement("div"); m.className = "ivm"; m.id = "ivm"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", "Install Invatek");
+    m.innerHTML = '<div class="ivc"><h2>Install Invatek</h2><ol>' + steps.map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ol>" +
+      "<p>" + (note ? note + " " : "") + "Already installed? Open Invatek from your home screen or app list.</p>" +
+      '<div class="row"><button type="button" class="btn" id="ivmClose">Got it</button></div></div>';
+    D.body.appendChild(m); D.body.style.overflow = "hidden";
+    m.addEventListener("click", function (e) { if (e.target === m) closeModal(); });
+    D.getElementById("ivmClose").addEventListener("click", closeModal);
+  }
+  if (btn && !installed()) {
+    W.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); evt = e; btn.hidden = false; });
+    W.addEventListener("appinstalled", function () { evt = null; btn.hidden = true; });
+    btn.hidden = false;
+    if (W.innerWidth <= 400) btn.textContent = "Install";
+    btn.addEventListener("click", function () {
+      if (!evt) { help(); return; }
+      var e = evt; evt = null;
+      try {
+        e.prompt();
+        e.userChoice.then(function (c) { if (c && c.outcome === "accepted") btn.hidden = true; }).catch(function () {});
+      } catch (x) { help(); }
+    });
+  }
+  D.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    W.addEventListener("load", function () { try { navigator.serviceWorker.register("/sw.js"); } catch (e) {} });
+  }
+
+  /* ---------- fast page opening ---------- */
+  var warmed = {};
+  function warm(a) {
+    var h = a && a.getAttribute && a.getAttribute("href");
+    if (!h || h.charAt(0) !== "/" || h.indexOf("//") === 0 || a.target === "_blank" || a.hasAttribute("download")) return;
+    var u = h.split("#")[0].split("?")[0] || "/";
+    if (u === location.pathname || warmed[u]) return;
+    warmed[u] = 1;
+    try { fetch(u, { credentials: "same-origin" }).catch(function () {}); } catch (e) {}
+  }
+  function linkOf(t) { return t && t.closest ? t.closest("a[href]") : null; }
+  D.addEventListener("touchstart", function (e) { warm(linkOf(e.target)); }, { passive: true });
+  D.addEventListener("mouseover", function (e) { warm(linkOf(e.target)); }, { passive: true });
+  D.addEventListener("focusin", function (e) { warm(linkOf(e.target)); });
+  D.addEventListener("click", function (e) {
+    var a = linkOf(e.target);
+    if (!a || e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var h = a.getAttribute("href") || "";
+    if (h.charAt(0) === "#" || a.target === "_blank" || a.hasAttribute("download") || /^(mailto|tel|javascript):/.test(h)) return;
+    if (h.charAt(0) !== "/" || h.indexOf("//") === 0) return;
+    if ((h.split("#")[0] || "/") === location.pathname) return;
+    D.documentElement.classList.add("nav-go");
+  }, true);
+  W.addEventListener("pageshow", function () { D.documentElement.classList.remove("nav-go"); });
+  (W.requestIdleCallback || function (f) { setTimeout(f, 1500); })(function () {
+    [].forEach.call(D.querySelectorAll("#tabbar2 a, .brand"), warm);
+  });
+
+  /* ---------- drag to reorder ---------- */
+  var state = null, suppress = false, guardOn = false;
+  function nodes(cont, sel) { return [].slice.call(cont.children).filter(function (n) { return n.matches(sel); }); }
+  function applyOrder(cfg, ids) {
+    var all = nodes(cfg.cont, cfg.sel), fixed = all.filter(function (n) { return n.matches(cfg.fixed || "x-none"); });
+    var mv = all.filter(function (n) { return fixed.indexOf(n) < 0; });
+    var pos = {}; ids.forEach(function (id, i) { pos[id] = i; });
+    mv = mv.map(function (n, i) { return { n: n, k: pos.hasOwnProperty(cfg.id(n)) ? pos[cfg.id(n)] : 1000 + i }; }).sort(function (a, b) { return a.k - b.k; });
+    fixed.forEach(function (n) { cfg.cont.appendChild(n); });
+    mv.forEach(function (o) { cfg.cont.appendChild(o.n); });
+  }
+  function ids(cfg) { return nodes(cfg.cont, cfg.sel).filter(function (n) { return !n.matches(cfg.fixed || "x-none"); }).map(cfg.id); }
+  function save(cfg) { lsSet(cfg.key, JSON.stringify(ids(cfg))); if (cfg.after) cfg.after(); }
+
+  function sortable(cfg) {
+    var cont = cfg.cont; if (!cont || cont.__sort) return; cont.__sort = cfg;
+    cont.classList.add("sortable");
+    cfg.original = ids(cfg);
+    try { var s = JSON.parse(lsGet(cfg.key) || "null"); if (s && s.length) applyOrder(cfg, s); } catch (e) {}
+    nodes(cont, cfg.sel).forEach(function (n) { n.setAttribute("draggable", "false"); });
+    cont.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    cont.addEventListener("contextmenu", function (e) { if (state && state.on) e.preventDefault(); });
+    cont.addEventListener("pointerdown", function (e) {
+      if (e.button > 0 || state) return;
+      var it = e.target.closest(cfg.sel); if (!it || it.parentNode !== cont || it.matches(cfg.fixed || "x-none")) return;
+      state = { cfg: cfg, it: it, id: e.pointerId, x: e.clientX, y: e.clientY, on: false, touch: e.pointerType !== "mouse", t: null, ghost: null, ox: 0, oy: 0 };
+      if (state.touch) { var st = state; st.t = setTimeout(function () { if (state === st) begin(); }, 330); }
+    });
+    cont.addEventListener("click", function (e) { if (suppress) { e.preventDefault(); e.stopPropagation(); suppress = false; } }, true);
+    cont.addEventListener("keydown", function (e) {
+      if (!e.altKey || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+      var it = e.target.closest(cfg.sel); if (!it || it.matches(cfg.fixed || "x-none")) return;
+      var list = nodes(cont, cfg.sel).filter(function (n) { return !n.matches(cfg.fixed || "x-none"); }), i = list.indexOf(it);
+      var j = e.key === "ArrowLeft" ? i - 1 : i + 1; if (j < 0 || j >= list.length) return;
+      e.preventDefault();
+      if (j < i) cont.insertBefore(it, list[j]); else cont.insertBefore(it, list[j].nextSibling);
+      save(cfg); it.focus();
+    });
+  }
+  function begin() {
+    var s = state; if (!s || s.on) return; s.on = true;
+    if (s.t) { clearTimeout(s.t); s.t = null; }
+    var r = s.it.getBoundingClientRect();
+    s.ox = s.x - r.left; s.oy = s.y - r.top;
+    var g = s.it.cloneNode(true); g.removeAttribute("id"); g.className = (s.it.className || "") + " dragghost"; g.style.width = r.width + "px"; g.style.height = r.height + "px";
+    g.style.left = r.left + "px"; g.style.top = r.top + "px"; g.setAttribute("aria-hidden", "true"); g.removeAttribute("href");
+    D.body.appendChild(g); s.ghost = g; s.it.classList.add("ph");
+    if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
+    s.lx = s.x; s.ly = s.y; s.raf = W.requestAnimationFrame(edge);
+  }
+  function edge() {
+    var s = state; if (!s || !s.on) return;
+    var y = s.ly, h = W.innerHeight, v = 0, top = 130, bot = h - 110;
+    if (y != null) { if (y < top) v = -Math.ceil((top - y) / 5); else if (y > bot) v = Math.ceil((y - bot) / 5); }
+    if (v > 30) v = 30; if (v < -30) v = -30;
+    if (v) { var before = W.pageYOffset; W.scrollBy(0, v); if (W.pageYOffset !== before) move({ clientX: s.lx, clientY: s.ly }); }
+    s.raf = W.requestAnimationFrame(edge);
+  }
+  function cancelPending() { if (state && state.t) clearTimeout(state.t); if (state && !state.on) state = null; }
+  function move(e) {
+    var s = state, cfg = s.cfg, cont = cfg.cont;
+    s.lx = e.clientX; s.ly = e.clientY;
+    s.ghost.style.left = (e.clientX - s.ox) + "px"; s.ghost.style.top = (e.clientY - s.oy) + "px";
+    s.ghost.style.display = "none";
+    var el = D.elementFromPoint(e.clientX, e.clientY); s.ghost.style.display = "";
+    var over = el && el.closest ? el.closest(cfg.sel) : null;
+    if (!over || over === s.it || over.parentNode !== cont || over.matches(cfg.fixed || "x-none")) return;
+    var r = over.getBoundingClientRect(), after = !!(s.it.compareDocumentPosition(over) & 4);
+    var sr = s.it.getBoundingClientRect(), sameRow = Math.abs((sr.top + sr.height / 2) - (r.top + r.height / 2)) < r.height / 2;
+    var past = sameRow ? (after ? e.clientX > r.left + r.width / 2 : e.clientX < r.left + r.width / 2)
+                       : true;
+    if (!past) return;
+    if (after) cont.insertBefore(s.it, over.nextSibling); else cont.insertBefore(s.it, over);
+  }
+  function finish(ok) {
+    var s = state; if (!s) return; state = null;
+    if (s.t) clearTimeout(s.t);
+    if (s.raf) W.cancelAnimationFrame(s.raf);
+    if (s.ghost) s.ghost.remove();
+    s.it.classList.remove("ph");
+    if (s.on) {
+      suppress = true; setTimeout(function () { suppress = false; }, 400);
+      if (ok) save(s.cfg);
+    }
+  }
+  function guard() {
+    if (guardOn) return; guardOn = true;
+    D.addEventListener("pointermove", function (e) {
+      var s = state; if (!s || e.pointerId !== s.id) return;
+      var d = Math.abs(e.clientX - s.x) + Math.abs(e.clientY - s.y);
+      if (!s.on) {
+        if (s.touch) { if (d > 10) cancelPending(); return; }
+        if (d > 6) begin(); else return;
+      }
+      e.preventDefault(); move(e);
+    }, { passive: false });
+    D.addEventListener("pointerup", function (e) { if (state && e.pointerId === state.id) finish(true); });
+    D.addEventListener("pointercancel", function (e) { if (state && e.pointerId === state.id) finish(state.on); });
+    D.addEventListener("touchmove", function (e) { if (state && state.on && e.cancelable) e.preventDefault(); }, { passive: false });
+  }
+  function pathId(n) { var h = n.getAttribute("href") || ""; return h.replace(/[?#].*$/, "") || "/"; }
+
+  function init() {
+    guard();
+    try { var vs = D.createElement("p"); vs.style.cssText = "text-align:center;font-size:11px;color:var(--muted);margin:8px 0 70px"; vs.textContent = "Site version 13"; (D.querySelector(".wrap") || D.body).appendChild(vs); } catch (e) {}
+    var main = [D.querySelector(".modetabs"), D.getElementById("tabbar2")].filter(Boolean);
+    var cfgs = main.map(function (c) { return { cont: c, sel: "a", key: "inv-order-main", id: pathId }; });
+    cfgs.forEach(function (cfg) {
+      cfg.after = function () { cfgs.forEach(function (o) { if (o !== cfg) applyOrder(o, ids(cfg)); }); };
+      sortable(cfg);
+    });
+    if (cfgs.length > 1 && lsGet("inv-order-main")) { try { applyOrder(cfgs[1], JSON.parse(lsGet("inv-order-main"))); } catch (e) {} }
+    var cats = D.querySelector(".cats");
+    if (cats) {
+      var cc = { cont: cats, sel: ".chip", fixed: '[data-cat="all"]', key: "inv-order-cats", id: function (n) { return n.getAttribute("data-cat"); } };
+      sortable(cc);
+      var tg = D.querySelector(".tgrid");
+      var tc = tg ? { cont: tg, sel: ".tcard", key: "inv-order-tools", id: pathId } : null;
+      if (tc) sortable(tc);
+      var tip = D.createElement("p"); tip.className = "dragtip";
+      tip.innerHTML = 'Tip: press and hold a category, a tool card or the PDF tools / Invoice tab, then drag it where you like. <button type="button">Reset order</button>';
+      cats.parentNode.insertBefore(tip, cats.nextSibling);
+      tip.querySelector("button").addEventListener("click", function () {
+        lsDel("inv-order-cats"); lsDel("inv-order-main"); lsDel("inv-order-tools"); if (tc) applyOrder(tc, tc.original);
+        applyOrder(cc, cc.original);
+        cfgs.forEach(function (c) { applyOrder(c, c.original); });
+      });
+    }
+  }
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); else init();
+})();
+
+</script>
+</body></html>
