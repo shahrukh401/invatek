@@ -1,6 +1,6 @@
 /* Invatek service worker: keeps the app working offline after the first visit. */
 var VERSION = "invatek-v13";
-var SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "calculator", "age-calculator", "gst-calculator", "emi-calculator", "stock-average-calculator", "love-calculator", "sip-calculator", "resume-maker", "resignation-letter-generator", "joining-letter-generator", "offer-letter-generator", "experience-letter-generator", "invoice-generator", "scan-to-pdf"];
+var SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "calculator", "age-calculator", "gst-calculator", "emi-calculator", "stock-average-calculator", "love-calculator", "sip-calculator", "resume-maker", "resignation-letter-generator", "joining-letter-generator", "offer-letter-generator", "experience-letter-generator", "resume", "invoice-generator", "scan-to-pdf"];
 var CDN = ["cdnjs.cloudflare.com", "cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com", "tessdata.projectnaptha.com"];
 
 self.addEventListener("install", function (e) {
