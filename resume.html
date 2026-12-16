@@ -523,7 +523,23 @@ textarea.codein { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, mo
 .hr-sw .hr-chips a{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:8px 13px;font-weight:600;font-size:14px;min-height:38px;display:inline-flex;align-items:center;text-decoration:none;color:var(--fg)}
 .hr-sw .hr-chips a.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 
-.modetabs{grid-template-columns:repeat(3,1fr)!important;max-width:620px!important}a.themebtn{text-decoration:none;color:inherit}html.nav-go body{opacity:.6;transition:opacity .12s}@media(max-width:480px){.appbar .brand span{display:none}}@media(max-width:899px){.hh-fabs{bottom:calc(78px + env(safe-area-inset-bottom,0px))}}.homehead{margin:-10px 0 -14px!important}.homelead{margin-top:2px!important}.dragtip{margin:6px 0 2px!important;font-size:12.5px!important;line-height:1.35!important}.toolhome{margin-top:0!important}
+/* single corner button */
+.hh-dial{position:fixed;right:16px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;flex-direction:column;align-items:flex-end}
+@media(min-width:900px){.hh-dial{bottom:28px;right:28px}}
+.hh-back{position:fixed;inset:0;background:rgba(10,20,17,.45);opacity:0;pointer-events:none;transition:opacity .18s}
+.hh-dial.open .hh-back{opacity:1;pointer-events:auto}
+.hh-opts{position:relative;display:flex;flex-direction:column;gap:12px;align-items:flex-end;margin-bottom:14px;pointer-events:none}
+.hh-opt{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);opacity:0;transform:translateY(14px) scale(.9);transition:opacity .16s,transform .18s;transition-delay:calc((4 - var(--i)) * 28ms)}
+.hh-dial.open .hh-opts{pointer-events:auto}
+.hh-dial.open .hh-opt{opacity:1;transform:none}
+.hh-lab{background:var(--surface);color:var(--fg);padding:8px 14px;border-radius:999px;font-weight:700;font-size:14.5px;box-shadow:0 4px 14px rgba(0,0,0,.2);white-space:nowrap}
+.hh-opt .hh-ic{width:48px;height:48px;background:var(--surface);box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.hh-fab{position:relative;width:60px;height:60px;border-radius:20px;border:0;background:linear-gradient(135deg,var(--accent),#1c9a82);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.3);padding:0;transition:transform .2s}
+.hh-fab svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;transition:transform .2s}
+.hh-dial.open .hh-fab svg{transform:rotate(135deg)}
+.hh-fab:active{transform:scale(.94)}
+
+.modetabs{grid-template-columns:repeat(3,1fr)!important;max-width:620px!important}a.themebtn{text-decoration:none;color:inherit}html.nav-go body{opacity:.6;transition:opacity .12s}@media(max-width:480px){.appbar .brand span{display:none}}.homehead{margin:-16px 0 -26px!important}.homelead{margin-top:2px!important}.dragtip{margin:6px 0 2px!important;font-size:12.5px!important;line-height:1.35!important}.toolhome{margin-top:0!important}
 .adslot{display:flex;flex-direction:column;align-items:center;margin:18px auto;max-width:100%;overflow:hidden}.adslot .adtag{font:600 10px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a8f98;margin:0 0 6px}.adslot iframe{border:0;display:block;max-width:100%;background:transparent}.ad-b{min-height:72px}.ad-r{min-height:272px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Resume and letters", "url": "https://invatek.in/resume", "description": "Make a resume, resignation letter, joining letter, offer letter or experience letter free. Simple forms, clean templates, PDF download, no sign up.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Invatek"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There is no sign up, no watermark and no limit on downloads."}}, {"@type": "Question", "name": "Where is my data stored?", "acceptedAnswer": {"@type": "Answer", "text": "Only in this browser on your device. We do not receive your resume or letters."}}, {"@type": "Question", "name": "Can I make more than one resume?", "acceptedAnswer": {"@type": "Answer", "text": "Each document type keeps one saved draft. To make a second resume, download the first as a PDF and then start a fresh one."}}, {"@type": "Question", "name": "Will it work without internet?", "acceptedAnswer": {"@type": "Answer", "text": "The pages open offline once you have visited them. The PDF library may need a connection the first time you download."}}, {"@type": "Question", "name": "Are these letters legal documents?", "acceptedAnswer": {"@type": "Answer", "text": "They are formatted drafts. Check the terms with your company policy or a professional before signing."}}]}]}</script>
@@ -739,7 +755,9 @@ window.INV_INDEX = [{"t": "Invatek home", "u": "/", "d": "All free PDF tools", "
     h += '<h2 class="hh-h2">What do you want to make?</h2><div class="hh-grid">' + DOCS.map(function (d) {
       return '<a class="hh-tile" href="' + d.u + '"><span class="hh-ic">' + ico(d.id) + "</span><b>" + d.n + "</b><small>" + d.d + "</small></a>";
     }).join("") + "</div>";
-    h += '<div class="hh-fabs"><a class="btn dark" href="/resume-maker">+ Resume</a><button type="button" class="hh-plus" id="hhPlus" aria-label="Create new">+</button><button type="button" class="btn" id="hhLet">+ Letter</button></div>';
+    h += '<div class="hh-dial" id="hhDial"><div class="hh-back" id="hhBack"></div><div class="hh-opts">' + DOCS.map(function (d, i) {
+      return '<a class="hh-opt" href="' + d.u + '" style="--i:' + i + '"><span class="hh-lab">' + d.n + '</span><span class="hh-ic">' + ico(d.id) + "</span></a>";
+    }).join("") + '</div><button type="button" class="hh-fab" id="hhFab" aria-label="Make a new document" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>';
     root.innerHTML = h;
   }
   function sheet(only) {
@@ -756,9 +774,11 @@ window.INV_INDEX = [{"t": "Invatek home", "u": "/", "d": "All free PDF tools", "
   }
   root.addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
-    if (b.id === "hhPlus") sheet(); else if (b.id === "hhLet") sheet("letter");
+    if (b.id === "hhFab") { var dl = D.getElementById("hhDial"); var on = dl.classList.toggle("open"); b.setAttribute("aria-expanded", on ? "true" : "false"); }
     else if (b.dataset.del) { var d = DOCS.filter(function (x) { return x.id === b.dataset.del; })[0]; if (d && confirm("Delete this saved " + d.n.toLowerCase() + " from this device?")) { rm(d.key); draw(); } }
   });
+  root.addEventListener("click", function (e) { if (e.target.id === "hhBack") { var dl = D.getElementById("hhDial"); dl.classList.remove("open"); D.getElementById("hhFab").setAttribute("aria-expanded", "false"); } });
+  D.addEventListener("keydown", function (e) { if (e.key === "Escape") { var dl = D.getElementById("hhDial"); if (dl) dl.classList.remove("open"); } });
   addEventListener("pageshow", draw);
   draw();
 })();
